@@ -1,0 +1,172 @@
+.race-rink,.race-rink *{box-sizing:border-box}
+.race-rink{--race-ink:#16283c;--race-yellow:#ffde66;position:relative;isolation:isolate;overflow:hidden;width:100%;height:100%;min-height:0;background:#22354e;color:#fff;font-family:"Sebang Gothic 2","Malgun Gothic",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;container-type:size}
+.race-rink [hidden]{display:none!important}
+.race-camera,.race-item-effects,.race-shade,.race-hud,.race-touch,.race-result{position:absolute;inset:0;width:100%;height:100%}
+.race-item-effects{pointer-events:none}
+.race-camera{display:block;outline:0}
+.race-shade{pointer-events:none;background:linear-gradient(155deg,#10233877,transparent 25%),linear-gradient(25deg,#112438a6,transparent 30%),linear-gradient(220deg,#10233877,transparent 22%)}
+.race-hud,.race-touch{--pad:clamp(10px,2vw,34px);pointer-events:none;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #132337e0}
+.race-location,.race-placing{position:absolute;top:var(--pad);display:grid;align-content:start}
+.race-location{left:var(--pad);justify-items:start;max-width:55%}
+.race-track-tag,.race-result-tag{display:inline-flex;align-items:center;gap:.5em;background:var(--race-yellow);color:var(--race-ink);padding:.27em .7em;font-size:clamp(10px,.88vw,14px);font-weight:bold;line-height:1.1;letter-spacing:.06em;text-shadow:none;transform:skew(-7deg)}
+.race-check{display:inline-block;width:1.4em;height:.8em;background:repeating-conic-gradient(var(--race-ink) 0 25%,transparent 0 50%) 0 0/.55em .55em}
+.race-location>b{margin:.20em 0 .13em;font-size:clamp(20px,2.15vw,36px);line-height:1.18;letter-spacing:-.055em}
+.race-progress{display:flex;align-items:baseline;gap:.7em;font:700 clamp(11px,.95vw,16px)/1.2 "Intel One Mono",monospace;white-space:nowrap}
+.race-progress b{font-size:1.2em;color:var(--race-yellow)}
+.race-progress small{font-size:.9em;color:#e7eff3}
+.race-progress time{padding-left:.65em;border-left:1px solid #c3d5df99}
+.race-course-style,.race-cutoff{margin:.42em 0 0;font-size:clamp(11px,.9vw,15px);font-weight:700}
+.race-course-style{color:#e3f5ff}.race-cutoff{color:var(--race-yellow)}
+.race-dash[data-reversed=true] .race-cue{color:#f2b9ff;text-shadow:0 1px 3px #1d0d2d,0 0 10px #1d0d2d}
+.race-turn{display:flex;align-items:center;gap:.4em;margin-top:.64em;padding:.18em .56em .24em;background:#13283dda;border-left:3px solid var(--race-yellow);font-size:clamp(12px,.95vw,16px);font-weight:bold;text-shadow:none}
+.race-turn b{color:var(--race-yellow);font:700 1.45em/.88 sans-serif}
+.race-placing{right:var(--pad);width:clamp(96px,10vw,165px);--stand-row:clamp(18px,2.9cqh,24px)}
+.race-current-rank{margin:0 0 .17em;text-align:right;color:var(--race-yellow);font:italic 800 clamp(35px,3.8vw,64px)/1 "Intel One Mono",monospace;letter-spacing:-.055em;white-space:nowrap;text-shadow:0 2px 5px #0d1d2f}
+.race-rank-total{margin-inline-start:.12em;color:#dce9f5;font-size:.52em;font-weight:600}
+.race-standings{list-style:none;padding:0;margin:0;text-shadow:0 1px 2px #0d1d2f,0 0 5px #0d1d2f}
+.race-standing{--stand-team:#dce5e9;display:grid;grid-template-columns:2ch minmax(0,1fr);align-items:center;min-height:var(--stand-row);gap:.45em;font-size:clamp(12px,.92vw,16px);line-height:1.12}
+.race-standing[data-team=blue]{--stand-team:#a9e6ff}
+.race-standing[data-team=red]{--stand-team:#ffc1af}
+.race-standing-rank{text-align:right;color:#cfdeea;font-size:.86em;white-space:nowrap}
+.race-standing[aria-current=true] .race-standing-rank{color:var(--race-yellow)}
+.race-standing-name{color:var(--stand-team);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.race-map-info{display:grid;justify-items:end;margin-top:4px;text-shadow:0 1px 3px #132337e0}
+.race-gap{min-height:1.25em;font-size:clamp(10px,.83vw,14px);font-weight:bold}
+.race-map{width:clamp(82px,9.3vw,158px);height:auto;filter:drop-shadow(0 1px 2px #172b4280)}
+.race-dash{--team:#83d8ff;position:absolute;left:var(--pad);bottom:var(--pad);display:grid;grid-template-columns:auto auto;align-items:center;column-gap:clamp(8px,1.05vw,20px);row-gap:5px}
+.race-dash[data-side=red]{--team:#ffa68d}
+.race-speed{align-self:end;display:flex;align-items:baseline;gap:.3em}
+.race-speed strong{font:italic 700 clamp(32px,3.6vw,66px)/.9 "Intel One Mono",monospace;color:#fff;text-shadow:1px 2px 0 #142b41,0 2px 5px #152c4099}
+.race-speed strong[data-boost]:not([data-boost=""]){color:var(--race-yellow)}
+.race-speed small{font:700 clamp(10px,.85vw,15px)/1 "Intel One Mono",monospace}
+.race-item{display:flex;align-items:center;gap:.55em;align-self:stretch;min-width:9.3em;padding:.18em .55em .18em .22em;border-left:4px solid #fbd171;background:#162d46ed;color:#fcfaf5;text-shadow:none;font-size:clamp(13px,1.06vw,18px)}
+.race-item canvas{width:2.15em;height:2.15em;display:block}.race-item strong{flex:1;white-space:nowrap}
+.race-item kbd,.race-recover kbd{border:1px solid #96aabd;border-bottom-width:2px;border-radius:3px;padding:.12em .25em;color:#deeaf2;font:700 .72em/1.1 'Intel One Mono',monospace}
+.race-item[data-kind=empty]{border-color:#839caf;color:#c4d1dc}.race-item[data-kind=empty] kbd{visibility:hidden}
+.race-items{display:flex;gap:4px}
+.race-rink button.race-recover{display:flex;align-items:center;justify-content:center;gap:.35em;min-height:44px;padding:.35em .55em;border:1px solid #9cb3c3;border-radius:4px;background:#162d46ed;color:#fff;white-space:nowrap;pointer-events:auto;touch-action:manipulation;font:700 clamp(12px,.95vw,16px)/1.15 "Sebang Gothic 2",sans-serif;cursor:pointer}
+.race-rink button.race-recover:disabled{background:#172b3edf;color:#c4d1dc;border-color:#74899a;cursor:default}
+.race-rink button.race-recover:focus-visible{outline:2px solid var(--race-yellow);outline-offset:2px}
+.race-rink button.race-reserve-item{min-width:0;min-height:44px;gap:.35em;border:0;border-left:2px solid #839caf;font-family:inherit;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+.race-rink button.race-reserve-item:disabled{pointer-events:none;opacity:.65}
+.race-item[data-lock=aim]{border-color:#81ffb6}.race-item[data-lock=locked]{border-color:#ff5a68}
+.race-item.is-pickup{animation:race-item-pickup .46s ease-out}
+@keyframes race-item-pickup{
+ 0%{transform:translateY(3px) scale(.93);background:#517f75;box-shadow:0 0 0 3px #fff3a3}
+ 32%{transform:translateY(-3px) scale(1.07);box-shadow:0 0 16px 4px #ffec9866}
+ 100%{transform:none;box-shadow:none}
+}
+.race-cue{grid-column:1/-1;min-height:1.2em;line-height:1.2;margin:0;font-weight:bold;font-size:clamp(11px,.9vw,16px)}
+.race-launch{position:absolute;top:26%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.race-launch.is-lap{top:50%;transform:translate(-50%,-50%)}
+.race-launch.is-lap .race-call{font-size:clamp(38px,5.6cqw,84px)}
+.race-call{font:italic 700 clamp(52px,7.8vw,124px)/1 "Intel One Mono",monospace;letter-spacing:-.075em;color:var(--race-yellow);-webkit-text-stroke:1px #243950;text-shadow:0 3px #20354b,0 5px 12px #14283a66}
+.race-prompt{display:inline-block;margin-top:.25em;padding:.3em .7em;background:#193045e8;font-size:clamp(12px,1vw,18px);font-weight:700}
+.race-call:empty,.race-prompt:empty{display:none}
+.race-call.pop{animation:race-call-in .20s ease-out}
+@keyframes race-call-in{from{opacity:.2;transform:scale(1.2)}to{opacity:1;transform:scale(1)}}
+.race-touch{display:none}
+.race-rink .blue{--team:#79d8ff}.race-rink .red{--team:#ff9e87}
+.race-result{display:grid;align-items:center;justify-items:center;padding:clamp(10px,2vh,34px) clamp(10px,3vw,62px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;background:#152a40f5;text-shadow:none}
+.race-sheet{width:min(100%,1020px);margin:auto;display:grid;justify-items:center;gap:clamp(6px,1.4vh,20px)}
+.race-result-title{margin:0;color:#f8f7ee;font-size:clamp(24px,4vw,62px);line-height:1.15;letter-spacing:-.05em}
+.race-individual-leader{margin:0;color:#ffdf83;font-size:clamp(13px,1.5vw,22px)}
+.race-scoreboards{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:clamp(6px,1.4vw,22px)}
+.race-scoreboard{min-width:0;color:white}
+.race-team-score{display:flex;align-items:center;justify-content:space-between;gap:.3em;border-top:4px solid var(--team);padding:.48em .6em;color:#182f41;background:var(--team);font-size:clamp(13px,1.85vw,29px);font-weight:700}
+.race-score-list{list-style:none;padding:0;margin:0;background:#1e354a}
+.race-score-list li{display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;text-align:left;gap:.7em;border-bottom:1px solid #395064;padding:.38em .62em;font-size:clamp(13px,1.2vw,19px)}
+.race-score-list li.is-me{background:#394659;box-shadow:inset 3px 0 var(--race-yellow)}
+.race-score-list b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.race-last-retired{margin-left:.5em;color:#bccad5;font-size:.7em;font-weight:400}
+.race-result-rank{color:var(--team);min-width:2em}
+.race-sheet button.race-back{background:var(--race-yellow);color:#162c41;font-weight:700;border:0;padding:.6em 1.4em;font-size:clamp(14px,1.4vw,21px);cursor:pointer}
+.race-next{font-size:clamp(13px,1vw,18px);color:#c3d6e2}
+.race-round-controls{width:100%;padding-top:.65em;border-top:1px solid #526579;--arena-muted:#d1dfeb;--arena-text:#fff;--arena-line:#667b8b}
+.race-round-controls .word-ready{grid-template-columns:minmax(0,1fr) auto auto;gap:.5em 1em;text-align:left}
+.race-next-options,.race-next-course{display:flex;align-items:center;flex-wrap:wrap;gap:.45em .65em;min-width:0}
+.race-next-course{color:#d1dfeb}.race-next-course b{color:white}
+.race-round-controls :is(select,button){min-height:44px;padding:.5em .8em;border:1px solid #8099ac;border-radius:4px;color:#f4f7f9;background:#20394d}
+.race-round-controls select{max-width:100%}
+.race-round-controls button.primary{color:#182d3e;background:var(--race-yellow);border-color:var(--race-yellow)}
+.race-results #room .chat-panel{display:flex;flex:0 0 var(--room-chat-width,clamp(240px,23vw,380px));min-width:0;min-height:0;height:auto;border-radius:0;border:0;border-left:1px solid #526579;background:#172b3d}
+@media(max-width:760px){
+ .race-round-controls .word-ready{grid-template-columns:minmax(0,1fr) auto;gap:6px}
+ .race-next-options{grid-column:1 / -1;justify-content:space-between}
+}
+@media(max-width:700px) and (orientation:portrait){
+ .race-results #room .layout{flex-direction:column}
+ .race-results #room .chat-panel{flex:0 0 clamp(115px,23dvh,190px);border-left:0;border-top:1px solid #526579}
+ .race-results .chat-head,.race-results #chatForm{padding:4px 10px}
+ .race-results .chat-head{display:flex;align-items:center;gap:10px}
+ .race-results .chat-head h2{font-size:17px}
+ .race-results #messages{padding:5px 10px}
+}
+@media(pointer:coarse){
+ .race-item kbd,.race-recover kbd{display:none}
+ .race-touch{display:flex;align-items:flex-end;justify-content:space-between;padding:8px max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+ .race-wheel{display:flex;gap:5px}.race-pedals{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .race-rink .race-touch button{pointer-events:auto;touch-action:none;user-select:none;-webkit-touch-callout:none;-webkit-user-select:none;min-height:44px;min-width:46px;padding:.3em .55em;color:#fff;background:#132b40e0;border:1px solid #e4f2fb9c;border-radius:4px;font:700 clamp(12px,1.2vw,18px)/1.12 "Sebang Gothic 2",sans-serif}
+ .race-rink .race-touch button[data-drive=gas]{border-bottom:3px solid var(--race-yellow)}
+ .race-rink .race-touch button.on{background:var(--race-yellow);color:var(--race-ink)}
+ .race-dash{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 57px)}
+}
+@media(max-width:650px){
+ .race-hud,.race-touch{--pad:10px}
+ .race-placing{width:clamp(78px,24vw,112px)}
+ .race-standing{font-size:12px}
+ .race-map{width:85px}.race-dash{column-gap:7px;row-gap:4px}
+ .race-speed strong{font-size:31px}.race-speed small{font-size:10px}
+ .race-item{min-width:7.8em;font-size:12px;gap:.28em}
+ .race-reserve-item strong{display:none}
+ .race-rink button.race-reserve-item{min-width:44px;justify-content:center;padding:.18em .35em}
+}
+@media(max-width:650px) and (pointer:coarse){
+ .race-dash{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 98px)}
+}
+@media(max-height:450px){
+ .race-hud,.race-touch{--pad:8px}
+ .race-location>b{font-size:19px}.race-map{width:76px}
+ .race-launch{top:17%}.race-call{font-size:46px}
+ .race-team-score{padding:.2em .55em}.race-sheet{gap:3px}
+ .race-result{align-items:start}.race-result-title{font-size:22px}.race-score-list li{padding:.12em .45em}
+}
+@media(max-height:450px) and (pointer:coarse){
+ .race-pedals{grid-template-columns:repeat(4,auto)}
+ .race-dash{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 49px);row-gap:2px}
+ .race-cue{font-size:10px}.race-speed strong{font-size:29px}.race-turn{margin-top:.28em}
+}
+@container (max-height:470px){
+ .race-result{align-items:stretch}
+ .race-sheet{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;min-height:0;margin:0 auto}
+ .race-sheet > :not(.race-scoreboards){flex:none}
+ .race-scoreboards{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;align-content:start}
+ .race-placing{--stand-row:clamp(14px,calc((100cqh - 101px)/12),22px)}
+ .race-map-info{position:absolute;top:0;right:calc(100% + 9px);margin:0}
+ .race-map-info .race-map{width:76px}
+ .race-map-info .race-gap{white-space:nowrap}
+}
+@container (max-height:470px) and (max-width:450px){
+ .race-map-info{top:92px;right:calc(100cqw - 2 * var(--pad) - 76px);justify-items:start}
+}
+@container (max-height:295px){
+ .race-placing{--stand-row:clamp(13px,calc((100cqh - 101px)/12),18px)}
+ .race-current-rank{font-size:29px}
+ .race-standing{line-height:1}
+}
+@container (max-width:450px) and (orientation:portrait){
+ .race-placing{--stand-row:clamp(13px,calc((100cqh - 101px)/12),19px)}
+ .race-map-info{position:absolute;top:98px;right:calc(100cqw - 2 * var(--pad) - 76px);margin:0;justify-items:start}
+ .race-map-info .race-map{width:76px}
+}
+@container (max-width:340px){
+ .race-placing{width:78px}
+ .race-standing{gap:.35em}
+}
+@media(prefers-reduced-motion:reduce){
+ .race-call.pop{animation:none}
+ @keyframes race-item-pickup{
+  0%{outline:2px solid #fff3a3;outline-offset:2px}
+  100%{outline:2px solid transparent;outline-offset:2px}
+ }
+}

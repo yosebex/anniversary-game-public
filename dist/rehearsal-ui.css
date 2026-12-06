@@ -1,0 +1,49 @@
+.entry-rehearsals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.entry-rehearsals button {
+  padding: .65em .4em;
+  border: 1px solid #a39ba8;
+  border-radius: 0;
+  background: #efebf3;
+  color: #382451;
+  font-weight: 700;
+}
+.entry-rehearsals button:hover { background: #e3dbee; }
+.rehearsal-dialog {
+  width: min(410px, calc(100% - 28px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(20px, 4vw, 32px);
+  border: 2px solid #171722;
+  border-radius: 0;
+  background: #faf7ee;
+  color: #171722;
+  color-scheme: light;
+  font: inherit;
+}
+.rehearsal-dialog::backdrop { background: #141522aa; }
+.rehearsal-dialog form { display: grid; gap: 16px; }
+.rehearsal-dialog h2 { margin: 0; font-size: clamp(26px, 3vw, 36px); }
+.rehearsal-dialog p { margin: 0; line-height: 1.45; word-break: keep-all; }
+.rehearsal-dialog label { display: grid; gap: 5px; font-weight: 700; }
+.rehearsal-dialog input, .rehearsal-dialog select {
+  width: 100%; padding: .6em .7em; border: 1px solid #625f69;
+  border-radius: 0; background: #fff; color: inherit; font: inherit;
+}
+.rehearsal-dialog .rehearsal-record-note { color: #585260; font-size: .9em; }
+.rehearsal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.rehearsal-actions button {
+  border: 1px solid #171722; border-radius: 0; padding: .65em 1em;
+  background: transparent; color: #171722; font: inherit; font-weight: 700;
+}
+.rehearsal-actions button.primary { background: #171722; color: #faf7ee; }
+#rehearsalStatus:not(:empty) { color: #804122; }
+#rehearsalStatus:empty { display: none; }
+#room .room-identity .eyebrow button.rehearsal-room-exit {
+  width: auto; min-width: 0; min-height: 0; margin: 0; padding: 1px 2px;
+  border: 0; background: transparent; color: inherit; font: inherit;
+  text-decoration: underline; text-underline-offset: .2em;
+}

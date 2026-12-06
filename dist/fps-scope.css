@@ -1,0 +1,33 @@
+.fps-optic {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+}
+
+.fps-optic::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, transparent min(43cqw, 43cqh), #0b1011f5 calc(min(43cqw, 43cqh) + 1px));
+}
+
+.fps-optic > span {
+  position: relative;
+  width: min(86cqw, 86cqh);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-sizing: border-box;
+  border: 2px solid #172022;
+  box-shadow: 0 0 0 3px #465051, inset 0 0 12px 3px #10191e88;
+  background:
+    radial-gradient(circle, #f8aa61 0 1.5px, #481e10 1.5px 2px, transparent 2.5px) center no-repeat,
+    linear-gradient(#141819, #141819) center / 100% 1px no-repeat,
+    linear-gradient(#141819, #141819) center / 1px 100% no-repeat,
+    linear-gradient(90deg, #151b1c 18%, transparent 18% 82%, #151b1c 82%) center / 100% 4px no-repeat,
+    linear-gradient(0deg, #151b1c 18%, transparent 18%) center / 4px 100% no-repeat,
+    radial-gradient(circle, transparent 56%, #15242124 68%, #11202688 75%);
+}

@@ -1,0 +1,14 @@
+.rhythm-calibration {
+  width:min(440px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); padding:20px;
+  background:#171526; color:#faf2ff; border:1px solid #b2a0d2;
+}
+.rhythm-calibration::backdrop {background:#100c18b5;}
+.rhythm-calibration p {margin:10px 0; line-height:1.5;}
+.rhythm-calibration [data-status] {min-height:1.6em; color:#ded1f7; font-weight:700; font-variant-numeric:tabular-nums;}
+.rhythm-calibration button {min-height:42px; touch-action:manipulation;}
+.rhythm-calibration :is([data-tap],[data-apply]) {
+  width:100%; min-height:78px; background:#d7c3f0; color:#21162c; border:2px solid #a88cdb; font-size:1.15rem; font-weight:700;
+}
+.rhythm-calibration[data-stage=practice] [data-tap] {background:#c8cee7; border-color:#a5aed5;}
+.rhythm-calibration[data-stage=measurement] [data-tap] {background:#b8e5f1; border-color:#82cbe1;}
+.rhythm-calibration-actions {margin-top:12px; display:flex; flex-wrap:wrap; gap:8px;}

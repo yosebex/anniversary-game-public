@@ -1,0 +1,8 @@
+.fps-rotate {box-sizing:border-box;width:min(90vw,320px);margin:auto;padding:28px 18px;text-align:center;color:#edf5ed;background:#172420;border:1px solid #5a7165;border-radius:8px;font:400 16px/1.45 Sebang,"Sebang Gothic 2",sans-serif}
+.fps-rotate::backdrop {background:#101b19f5}
+.fps-rotate > span {display:block;margin:0 auto 16px;width:48px;height:27px;border:3px solid #9ddcbf;border-radius:5px}
+.fps-rotate h2 {margin:0;font-size:21px;color:inherit}
+.fps-rotate p {margin:9px 0 18px}
+.fps-rotate button {min-height:44px;padding:8px 16px;color:#172420;background:#b7e6cd;border:0;border-radius:4px;font:inherit;font-weight:700}
+
+.flight-note{position:absolute;z-index:5;top:14%;left:50%;transform:translateX(-50%);text-align:center;color:white;pointer-events:none;font:600 14px/1.5 system-ui}.flight-note span:not(:empty){background:#152b38d9;padding:.3em .7em}.flight-note button{display:none;pointer-events:auto;margin:.4em auto;padding:.45em .8em}@media(pointer:coarse){.flight-note button:not([hidden]){display:block}}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102033"><title>캐릭터 작업대 — 인류의 배신자: 김요망</title><link rel="stylesheet" href="characters.css?v=team-match-01"><link rel="stylesheet" href="console.css"><script defer src="console-shell.js?v=polite-copy-1"></script></head>
+<body data-console="characters">
+<header><a class="brand" href="index.html" aria-label="이벤트 콘솔로"><b>Y4</b><span>인류의 배신자: 김요망<small>CHARACTER WORKSHOP</small></span></a><a class="back-link" href="fps.html">권총전으로 ↗</a></header>
+<main>
+ <div class="page-title"><div><p class="eyebrow">하나씩, 우리 얼굴로.</p><h1>캐릭터 작업대<span>01</span></h1></div><p>돌려보고, 움직여보고.<br>우리 게임에 어울리는 모습을 찾는 중이야.</p></div>
+ <div class="workbench">
+  <section class="viewport" aria-label="3D 캐릭터 작업대">
+   <div class="viewport-top"><span><i></i> 실제 3D · 형태 시안</span><button id="resetView" type="button">시점 초기화 ↺</button></div>
+   <canvas id="characterCanvas" tabindex="0" aria-label="3D 캐릭터. 드래그로 회전, 휠이나 두 손가락으로 확대. 방향키로 회전, 더하기와 빼기로 확대."></canvas>
+   <div id="loadStatus" class="load-status" role="status">캐릭터들을 준비하고 있어…</div>
+   <div class="model-labels" id="modelLabels" aria-hidden="true"></div>
+   <div class="viewport-bottom"><span>드래그 회전 <b>·</b> 휠 / 두 손가락 확대</span><span id="renderInfo">3D 준비 중</span></div>
+  </section>
+  <aside class="controls">
+   <div class="control-section"><p class="section-number">01 / 살펴보기</p><div class="character-tabs" role="group" aria-label="살펴볼 캐릭터"><button data-character="all" class="selected" aria-pressed="true">모두 함께</button><button data-character="yomang" aria-pressed="false">요망</button><button data-character="boss" aria-pressed="false">개나리</button><button data-character="bot" aria-pressed="false">백색 아군</button><button data-character="bot-enemy" aria-pressed="false">흑색 적군</button><button data-character="bot-pair" aria-pressed="false">흑백 비교</button><button data-character="elder" aria-pressed="false">노인1</button><button data-character="robot" aria-pressed="false">로봇</button><button data-character="slime" aria-pressed="false">슬라임</button><button data-character="pink-rider" aria-pressed="false">핑크 라이더</button><button data-character="long-cat" aria-pressed="false">늘어난 고양이</button><button data-character="mad-scientist" aria-pressed="false">매드 사이언티스트</button><button data-character="hidden-master" aria-pressed="false">무공을 숨긴 할머니</button><button data-character="plaza-pigeon" aria-pressed="false">광장 비둘기</button><button data-character="office-rookie" aria-pressed="false">덤벙대는 신입사원</button><button data-character="schoolgirl" aria-pressed="false">교복 소녀</button><button data-character="gold-rapper" aria-pressed="false">금태양 래퍼</button><button data-character="supply-pilot" aria-pressed="false">보급 담당</button></div><h2 id="characterName">같은 무대, 다른 성격.</h2><p class="description" id="characterDescription">재질과 명암은 공유하고, 체형과 자세는 다르게. 옆과 뒤에서도 알아볼 수 있는지 봐줘.</p><div class="swatches" id="swatches" aria-label="공통 팔레트"><i style="--swatch:#eee7d7"></i><i style="--swatch:#25322f"></i><i style="--swatch:#69513b"></i><i style="--swatch:#b9ce63"></i></div></div>
+   <div class="control-section"><p class="section-number">02 / 움직임</p><div class="motion-buttons" role="group" aria-label="캐릭터 움직임"><button data-motion="idle" class="selected" aria-pressed="true">서 있기</button><button data-motion="walk" aria-pressed="false">걷기</button><button data-motion="hit" aria-pressed="false">맞기</button><button data-motion="victory" aria-pressed="false">승리</button></div><button class="pause-button" id="pauseMotion" aria-pressed="false">Ⅱ 움직임 멈추기</button></div>
+   <div class="control-section view-controls"><p class="section-number">03 / 보기</p><label><input id="autoRotate" type="checkbox"> 천천히 돌려보기</label><label><input id="outline" type="checkbox" checked> 외곽선</label><label><input id="showGrid" type="checkbox" checked> 바닥 눈금</label><label>확대 <input id="zoom" type="range" min="60" max="155" value="100"><output id="zoomValue">100%</output></label></div>
+   <p class="prototype-note">요망·보스·일반 봇은 권총전에서도 볼 수 있어.<br>체격과 피격 범위는 조정 중이야.</p>
+  </aside>
+ </div>
+ <section class="design-notes" aria-label="이번 시안의 기준"><div><b>01</b><h3>멀리서도 읽히게</h3><p>작은 장식보다 어깨, 팔, 몸통의 형태.</p></div><div><b>02</b><h3>표정은 제각각</h3><p>인자함, 무심함, 억울함. 웃는 얼굴도 필수는 아냐.</p></div><div><b>03</b><h3>움직이면 더 웃기게</h3><p>지팡이를 톡톡 짚는 신사와 팔을 질질 끄는 로봇, 출렁이는 슬라임.</p></div></section>
+ <footer>YOMANG 4TH ANNIVERSARY <span>CHARACTER STUDY / 01 · 3D ROUGH</span></footer>
+</main><script type="module" src="characters.js?v=supply-pilot-1"></script>
+</body></html>

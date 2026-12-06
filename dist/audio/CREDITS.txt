@@ -1,0 +1,11 @@
+공개 데모 음원 출처
+
+리듬게임 노트 타격음
+rhythm-note-click.wav는 사용자 제공 click_000090-000190.aiff의 0.090~0.190초 구간을 48 kHz 스테레오 WAV로 변환한 파일입니다.
+원본의 이용 조건은 제공자가 확인한 CC0 1.0 Universal입니다.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+공개 데모 합성 음원
+demo-*.wav, racing_*.wav, fps-foley.wav 및 상위 폴더의 waiting-bgm.wav, word-bgm.wav, tetris-bgm.wav는
+공개 데모용으로 자체 합성했습니다. 프로젝트의 MIT 라이선스가 적용됩니다.
+FPS 합성 효과음에는 발소리, 폴리 및 무기 효과음이 들어 있습니다.

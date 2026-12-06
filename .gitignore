@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+dist/client/
+dist/server/
+dist/.openai/
+node_modules/

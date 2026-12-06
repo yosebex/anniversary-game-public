@@ -1,0 +1,17 @@
+.audio-settings{display:grid;gap:12px;width:100%;padding-block:6px;container-type:inline-size}
+.audio-settings .audio-channel{display:grid;grid-template-columns:5em minmax(0,1fr) 3.2em 7em;align-items:center;gap:8px;min-width:0}
+.audio-settings input[type=range]{width:100%;min-width:0;margin:0;accent-color:#398772}
+.audio-settings output{text-align:right;font-variant-numeric:tabular-nums}
+.audio-settings .audio-mute{min-height:40px;padding:4px 6px;font-size:.875em;white-space:nowrap}
+.audio-settings .audio-mute[aria-pressed=true],#musicDialog .audio-mute[aria-pressed=true]{background:color-mix(in srgb,currentColor 12%,transparent);font-weight:700}
+.audio-settings .audio-subchannels{display:grid;gap:12px;border-inline-start:1px solid currentColor;padding-inline-start:10px;margin-inline-start:3px}
+.audio-settings.sliders-only .audio-channel{grid-template-columns:5em minmax(0,1fr) 3.2em}
+.audio-settings.sliders-only .audio-mute[hidden]{display:none}
+@container (max-width:340px){
+  .audio-settings.sliders-only .audio-channel{grid-template-columns:minmax(0,1fr) 2.8em}
+  .audio-settings .audio-channel{grid-template-columns:minmax(0,1fr) 2.8em 5.25rem;gap:3px 6px}
+  .audio-settings .audio-channel > span{white-space:nowrap}
+  .audio-settings .audio-mute{font-size:.8125rem;padding-inline:4px}
+  .audio-settings .audio-channel input[type=range]{grid-column:1/-1;grid-row:2;min-height:24px}
+}
+@media(pointer:coarse){.audio-settings .audio-mute{min-height:44px}}

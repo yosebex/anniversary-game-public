@@ -1,0 +1,232 @@
+#labRhythmFrame {position:relative;}
+#labRhythmFrame[data-results] > :not(.rhythm-results) {
+  pointer-events:none; animation:rhythm-game-out .34s ease-in both;
+}
+.rhythm-results {
+  --result-ink:#171721;
+  --result-muted:#57545f;
+  --result-line:#d2cdc2;
+  --result-paper:#f6f3eb;
+  --result-inset:clamp(14px,2vw,32px);
+  position:absolute; z-index:3; inset:0; overflow:auto; overscroll-behavior:contain;
+  box-sizing:border-box; min-width:0;
+  background:var(--result-paper); color:var(--result-ink);
+  font-family:inherit;
+  font-variant-numeric:tabular-nums;
+}
+.rhythm-results:not([hidden]) {animation:rhythm-results-in .52s cubic-bezier(.2,.68,.2,1) both;}
+@keyframes rhythm-game-out {to {opacity:0; visibility:hidden;}}
+@keyframes rhythm-results-in {from {opacity:0; transform:translateY(14px);} to {opacity:1; transform:none;}}
+.rhythm-results-confetti {position:absolute; z-index:1; inset:0; overflow:hidden; pointer-events:none;}
+.rhythm-results-confetti i {position:absolute; top:clamp(40px,8dvh,84px);}
+.rhythm-results-inner {min-height:100%; display:grid; grid-template-rows:auto auto 1fr;}
+.rhythm-results-body {grid-row:3;}
+.rhythm-results-hero {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px var(--result-inset);
+  height:auto; min-height:clamp(88px,12.6dvh,120px); padding:9px var(--result-inset); border:0;
+  background:var(--result-ink); color:#fffdf8;
+}
+.rhythm-results[data-winner=blue] {--winner-color:#8dd9fa;}
+.rhythm-results[data-winner=red] {--winner-color:#ffb8a0;}
+.rhythm-results :is(h2,h3,h4,p) {margin:0;}
+.rhythm-results h2 {
+  margin-top:3px; font-size:clamp(23px,min(3vw,6dvh),52px); font-weight:700; line-height:1.08; letter-spacing:-.055em;
+}
+.rhythm-results h2:focus {outline:none;}
+#labResultsSong,.rhythm-results-margin span {color:#dedbe3; font-size:clamp(12px,1vw,16px);}
+.rhythm-results-margin {line-height:1.2; text-align:right;}
+.rhythm-results-margin span {display:block;}
+.rhythm-results-margin strong {font-size:clamp(19px,min(2.65vw,5.2dvh),44px); color:var(--winner-color,#eeeaf5); white-space:nowrap;}
+.rhythm-results-body {
+  display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+}
+.rhythm-results :is(.rhythm-results-team-panel,.rhythm-results-personal) {
+  min-width:0; padding:var(--result-inset);
+}
+.rhythm-results h3 {font-size:clamp(17px,1.7vw,25px); line-height:1.2; font-weight:700; letter-spacing:-.035em;}
+.rhythm-results-totals-heading {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 16px;}
+#labResultsReturnHint {color:var(--result-muted); font-size:12px;}
+.rhythm-results-round {
+  display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between;
+  padding:8px var(--result-inset); gap:6px 18px; background:#e6edf2; border-bottom:1px solid #c1cbd3;
+  --arena-muted:#3e4651; --arena-text:var(--result-ink); --arena-line:#b8c6d2; --round-pending:#775311;
+}
+.rhythm-results-round[hidden] {display:none;}
+.rhythm-results-round p {align-self:center; font-size:clamp(15px,1.5vw,22px); font-weight:700;}
+#labResultsRoundControls {width:min(100%,530px);}
+.rhythm-next-choice {grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px;}
+.rhythm-next-choice[hidden] {display:none;}
+.rhythm-next-choice select {min-height:36px; max-width:100%; padding:4px 8px; font:inherit; color:#171721; background:#fff; border:1px solid #72808b;}
+.rhythm-results-round .word-ready > button {background:#8dd9fa; color:#171721; border:1px solid #366579; white-space:nowrap;}
+.rhythm-results-round .word-ready > button:disabled {opacity:.55; cursor:default;}
+.rhythm-results-round .word-ready-pending button {background:#edf2f4; color:#171721; border:0; border-inline-start:1px solid var(--arena-line);}
+.rhythm-results-teams {display:grid; gap:10px; margin-top:8px;}
+.rhythm-results [data-team=blue] {--team-fill:#61bade; --team-ink:#17526c; --team-soft:#e0f3fb;}
+.rhythm-results [data-team=red] {--team-fill:#eb977f; --team-ink:#8b392c; --team-soft:#fce7de;}
+.rhythm-results [data-team=practice] {--team-fill:#a797d4; --team-ink:#4b3778; --team-soft:#ece7f8;}
+.rhythm-results-team-score > div:first-child {display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-weight:700;}
+.rhythm-results-team-score strong {font-size:clamp(17px,2vw,30px); line-height:1; letter-spacing:-.025em;}
+.rhythm-results-team-score small {
+  display:inline-block; margin-inline-start:2px; padding:1px 6px;
+  background:#ece8ee; color:#575064; font-size:11px; line-height:1.35; font-weight:700;
+}
+.rhythm-results-team-score small[data-win=true] {background:var(--team-soft); color:var(--team-ink);}
+.rhythm-results-score-track {
+  height:clamp(13px,1.5vw,24px); overflow:hidden; margin-top:5px;
+  background:#ded9d0;
+}
+.rhythm-results-score-track span {display:block; height:100%; background:var(--team-fill);}
+.rhythm-results-personal {
+  border-inline-start:1px solid var(--result-line); background:#ebe7dc;
+}
+#labResultsNoPersonal,#labResultsPersonal {margin-top:12px;}
+.rhythm-results-personal-summary {display:flex; align-items:center; justify-content:space-between; gap:8px;}
+.rhythm-results-personal-numbers {display:grid; gap:7px;}
+.rhythm-results-personal-summary :is(p,span) {color:var(--result-muted); font-size:13px;}
+.rhythm-results-personal-summary strong {display:block; line-height:1.2; letter-spacing:-.04em; white-space:nowrap;}
+#labResultsOwnScore {font-size:clamp(22px,2.4vw,40px);}
+#labResultsMaxCombo {font-size:clamp(20px,1.9vw,31px);}
+.rhythm-results-accuracy {
+  position:relative; display:grid; place-content:center; flex:none;
+  width:clamp(95px,9.5vw,140px); aspect-ratio:1; text-align:center;
+}
+.rhythm-results-accuracy svg {position:absolute; inset:0; width:100%; height:100%;}
+.rhythm-results-accuracy circle {fill:none; stroke:#d2ccc2; stroke-width:11;}
+.rhythm-results-accuracy #labResultsAccuracyFill {stroke:var(--team-fill);}
+#labResultsAccuracy {font-size:clamp(17px,1.72vw,26px); color:var(--team-ink);}
+.rhythm-results-personal-detail {margin-top:clamp(14px,2vw,26px);}
+#labResultsBestRange {display:block; margin-top:4px; color:var(--team-ink);}
+.rhythm-results-detail-heading {display:flex; justify-content:space-between; align-items:baseline; gap:8px;}
+.rhythm-results-detail-heading h4 {font-size:16px;}
+#labResultsNoteCount {font-size:13px; color:var(--result-muted);}
+.rhythm-results-judgments {margin:5px 0 0;}
+.rhythm-results-judgment {
+  display:grid; grid-template-columns:4.8em minmax(0,1fr); align-items:center; gap:8px;
+  min-height:34px; border-block-end:1px solid var(--result-line); font-size:13px;
+}
+.rhythm-results-judgment dt {font-weight:700; color:var(--verdict-ink);}
+.rhythm-results-judgment dd {
+  margin:0; display:grid; grid-template-columns:minmax(0,1fr) 4.8em 3.9em; align-items:center; gap:6px;
+  text-align:right; white-space:nowrap;
+}
+.rhythm-results-judgment dd small {font-size:12px; color:var(--result-muted);}
+.rhythm-results-judgment-track {height:clamp(11px,1.04vw,17px); overflow:hidden; background:#d8d3c8;}
+.rhythm-results-judgment-track span {display:block; height:100%; background:var(--verdict-fill);}
+.rhythm-results-players {margin-top:clamp(16px,1.7vw,26px);}
+.rhythm-results-players-heading {display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:6px 16px; margin-bottom:8px;}
+.rhythm-results-legend {
+  display:flex; gap:clamp(5px,1vw,14px); margin:0; padding:0; list-style:none; font-size:12px;
+}
+.rhythm-results-legend li {color:var(--verdict-ink); white-space:nowrap;}
+.rhythm-results-legend li::before {
+  content:""; display:inline-block; width:7px; height:7px; margin-right:4px;
+  background:var(--verdict-fill); border-radius:50%; vertical-align:.06em;
+}
+.rhythm-results [data-verdict=perfect] {--verdict-ink:#165b72; --verdict-fill:#53b4d2;}
+.rhythm-results [data-verdict=good] {--verdict-ink:#5a428f; --verdict-fill:#a38ad5;}
+.rhythm-results [data-verdict=ok] {--verdict-ink:#79520c; --verdict-fill:#dfb35b;}
+.rhythm-results [data-verdict=miss] {--verdict-ink:#933952; --verdict-fill:#e08396;}
+.rhythm-results-groups {display:grid; gap:clamp(8px,1.25vw,18px);}
+.rhythm-results[data-mode=duel] .rhythm-results-groups {grid-template-columns:repeat(2,minmax(0,1fr));}
+.rhythm-results-groups > section {min-width:0; border-top:3px solid var(--team-fill); background:#fffdfb;}
+.rhythm-results-groups h4 {padding:6px 8px; color:var(--team-ink); background:var(--team-soft); font-size:15px;}
+.rhythm-results table {width:100%; table-layout:fixed; border-collapse:collapse; text-align:right; font-size:clamp(12px,1.02vw,15px);}
+.rhythm-results :is(th,td) {padding:5px 6px; border-bottom:1px solid var(--result-line);}
+.rhythm-results thead th {font-size:11px; color:var(--result-muted); white-space:nowrap;}
+.rhythm-results thead th:nth-child(1) {width:26%;}
+.rhythm-results thead th:nth-child(2) {width:22%;}
+.rhythm-results thead th:nth-child(3) {width:18%;}
+.rhythm-results :is(th,td):first-child {text-align:left;}
+.rhythm-results tbody th {overflow-wrap:anywhere; line-height:1.15;}
+.rhythm-results tbody td {white-space:nowrap; line-height:1.15;}
+.rhythm-results tbody td:nth-child(2) {font-weight:700;}
+.rhythm-results tr[data-self] > * {background:var(--team-soft);}
+.rhythm-results-self {color:var(--team-ink); font-size:.78em; white-space:nowrap;}
+.rhythm-results-difficulty {display:block; margin-top:2px; color:var(--result-muted); font-size:11px; font-weight:400;}
+.rhythm-results-breakdown {min-width:0;}
+.rhythm-results-verdict-bar {display:flex; height:clamp(8px,.76vw,12px); overflow:hidden; background:#e9e4ee; border-radius:2px;}
+.rhythm-results-verdict-bar span {flex-basis:0; background:var(--verdict-fill);}
+.rhythm-results-counts {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1px; margin-top:2px;}
+.rhythm-results-counts > span {color:var(--verdict-ink); text-align:center; font-size:clamp(9px,.84vw,12px);}
+.rhythm-results-counts .sr-only {position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap;}
+.rhythm-results .rhythm-results-note {margin-top:7px; font-size:12px; color:var(--result-muted);}
+@media(max-width:960px) {
+  .rhythm-results-body {grid-template-columns:minmax(0,3fr) minmax(0,2fr);}
+  .rhythm-results[data-mode=duel] .rhythm-results-groups {grid-template-columns:minmax(0,1fr);}
+}
+@media(min-width:961px) {
+  .rhythm-results[data-alliance] {--result-inset:clamp(14px,2dvh,28px);}
+  .rhythm-results[data-alliance] .rhythm-results-hero {min-height:clamp(66px,10dvh,100px);}
+  .rhythm-results[data-alliance] .rhythm-results-body {grid-template-columns:minmax(0,7fr) minmax(0,3fr);}
+  .rhythm-results[data-alliance] .rhythm-results-round {align-items:center;}
+  .rhythm-results[data-alliance] #labResultsNextSong {margin-inline-end:auto;}
+  .rhythm-results[data-alliance] #labResultsRoundControls,
+  .rhythm-results[data-alliance] .word-ready:not([hidden]) {display:contents;}
+  .rhythm-results[data-alliance] .rhythm-next-choice select {width:clamp(110px,12vw,220px); margin:0;}
+  .rhythm-results[data-alliance] .word-ready-pending {flex-basis:100%; align-items:center;}
+  .rhythm-results[data-alliance] .rhythm-results-teams {grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(10px,1.25vw,20px);}
+  .rhythm-results[data-alliance] .rhythm-results-score-track {height:clamp(8px,1.3dvh,14px);}
+  .rhythm-results[data-alliance] .rhythm-results-players {margin-top:clamp(12px,2dvh,22px);}
+  .rhythm-results[data-alliance] .rhythm-results-groups {align-items:start;}
+  .rhythm-results[data-split-rosters] .rhythm-results-groups {grid-template-columns:minmax(0,1fr); gap:clamp(6px,1.2dvh,14px);}
+  .rhythm-results-table-pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start;}
+  .rhythm-results-table-pair table+table {border-inline-start:1px solid var(--result-line);}
+  .rhythm-results[data-alliance] tbody :is(th,td) {padding-block:clamp(2px,.44dvh,5px);}
+  .rhythm-results[data-alliance] .rhythm-results-judgment {min-height:clamp(25px,4.1dvh,34px);}
+  .rhythm-results[data-alliance] .rhythm-results-personal-detail {margin-top:clamp(12px,2dvh,24px);}
+}
+@media(max-width:700px) {
+  .rhythm-results-body {grid-template-columns:minmax(0,1fr);}
+  .rhythm-results-hero {min-height:56px; padding-block:6px;}
+  .rhythm-results-personal {border-inline:0; border-block-start:1px solid var(--result-line);}
+  .rhythm-results-margin strong {font-size:clamp(16px,4.2vw,24px);}
+  .rhythm-results :is(th,td) {padding-inline:4px;}
+}
+@media(min-width:961px) and (max-height:740px) {
+  .rhythm-results[data-alliance] .rhythm-results-inner {
+    grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,3fr);
+    grid-template-areas:"hero hero hero" "next next next" "players players personal";
+  }
+  .rhythm-results[data-alliance] .rhythm-results-hero {grid-area:hero; padding-block:5px;}
+  .rhythm-results[data-alliance] .rhythm-results-hero > div {max-width:28%;}
+  .rhythm-results[data-alliance] .rhythm-results-round {grid-area:next; padding-block:4px; row-gap:3px;}
+  .rhythm-results[data-alliance] .word-ready-pending {font-size:13px;}
+  .rhythm-results[data-alliance] .word-ready-pending ul {column-gap:6px; row-gap:3px;}
+  .rhythm-results[data-alliance] .word-ready-pending button {min-height:25px; padding:2px 5px;}
+  .rhythm-results[data-alliance] :is(.rhythm-results-body,.rhythm-results-team-panel) {display:contents;}
+  .rhythm-results[data-alliance] .rhythm-results-totals {
+    grid-column:2; grid-row:1; align-self:center; z-index:1; color:#fffdf8;
+  }
+  .rhythm-results[data-alliance] .rhythm-results-totals h3 {font-size:14px;}
+  .rhythm-results[data-alliance] #labResultsReturnHint {color:#dedbe3; font-size:11px;}
+  .rhythm-results[data-alliance] .rhythm-results-teams {margin-top:2px;}
+  .rhythm-results[data-alliance] .rhythm-results-team-score strong {font-size:clamp(16px,1.55vw,24px);}
+  .rhythm-results[data-alliance] .rhythm-results-score-track {height:5px; margin-top:3px; background:#44414b;}
+  .rhythm-results[data-alliance] .rhythm-results-players {grid-area:players; margin:0; padding:8px var(--result-inset);}
+  .rhythm-results[data-alliance] .rhythm-results-personal {grid-area:personal; padding-block:8px;}
+  .rhythm-results[data-alliance] .rhythm-results-players-heading {margin-bottom:4px;}
+  .rhythm-results[data-alliance] .rhythm-results-groups {row-gap:5px;}
+  .rhythm-results[data-alliance] .rhythm-results-groups h4 {padding-block:3px; line-height:1.2;}
+  .rhythm-results[data-alliance] thead th {padding-block:2px; line-height:1.2;}
+  .rhythm-results[data-alliance] .rhythm-results-personal-detail {margin-top:10px;}
+  .rhythm-results[data-alliance] .rhythm-results-accuracy {width:clamp(84px,14dvh,98px);}
+  .rhythm-results[data-alliance] .rhythm-results-accuracy span {font-size:11px;}
+  .rhythm-results[data-alliance] #labResultsAccuracy {font-size:clamp(14px,2.7dvh,18px);}
+  .rhythm-results[data-alliance] #labResultsPersonal {margin-top:6px;}
+}
+@media(min-width:961px) and (max-height:540px) {
+  .rhythm-results[data-alliance].has-external-final-highlights .rhythm-results-hero {min-height:52px;}
+  .rhythm-results[data-alliance] .rhythm-results-personal-numbers {gap:3px;}
+  .rhythm-results[data-alliance] #labResultsOwnScore {font-size:clamp(23px,2vw,30px);}
+  .rhythm-results[data-alliance] #labResultsMaxCombo {font-size:clamp(19px,1.7vw,24px);}
+  .rhythm-results[data-alliance] .rhythm-results-note {margin-top:4px; line-height:1.3;}
+}
+@media(prefers-reduced-motion:reduce) {
+  #labRhythmFrame[data-results] > :not(.rhythm-results) {animation:none; visibility:hidden;}
+  .rhythm-results:not([hidden]) {animation:none;}
+}
+
+.rhythm-results.has-external-final-highlights #labResultsTitle {
+ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+.rhythm-results.has-external-final-highlights .rhythm-results-margin strong {font-size:clamp(16px,1.5vw,23px);}

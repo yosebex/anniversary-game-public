@@ -1,0 +1,120 @@
+.contribution-trigger {
+ display:inline-flex; align-items:center; justify-content:center; gap:.48em;
+ min-width:0; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+.contribution-trigger strong {font-size:1.13em;}
+.contribution-trigger span:last-child {border-inline-start:1px solid currentColor; padding-inline-start:.48em;}
+.contribution-dialog {
+ box-sizing:border-box; width:min(94vw,570px); max-height:min(85dvh,720px); overflow:auto;
+ padding:clamp(12px,3vw,24px); border:2px solid #192425; border-radius:4px;
+ color:#171721; background:#f2f1e9; font:15px/1.45 "Sebang Gothic 2",Sebang,"Malgun Gothic",sans-serif;
+ color-scheme:light;
+}
+.contribution-dialog::backdrop {background:#101a1bc7;}
+.contribution-dialog-head {display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;}
+.contribution-dialog h2 {margin:0; font-size:clamp(19px,3vw,28px); letter-spacing:-.04em;}
+.contribution-dialog form {margin:0;}
+.contribution-dialog button {color:#171721; background:#8ed9fa; border:1px solid #171721; border-radius:3px; padding:5px 10px; font:inherit; white-space:nowrap;}
+.contribution-dialog p {margin:6px 0 12px;}
+.contribution-own {font-weight:700;}
+.contribution-dialog table {width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums;}
+.contribution-dialog :is(th,td) {padding:6px; border-bottom:1px solid #d3d7d4; text-align:right; white-space:nowrap;}
+.contribution-dialog :is(th,td):nth-child(2) {text-align:left; white-space:normal; overflow-wrap:anywhere;}
+.contribution-dialog thead {background:#171721; color:white;}
+.contribution-dialog tbody tr.self {background:#d4eff9;}
+
+.room-header .room-actions #roomContribution {
+ flex:1 0 auto; padding-inline:.7em; line-height:1.2;
+}
+@media (max-width:760px), (pointer:coarse) and (max-height:550px) {
+ .playing #room .room-header #roomContribution {
+  flex-wrap:wrap; gap:0 .35em; padding-inline:3px; font-size:clamp(10px,3.15vw,13px);
+ }
+}
+.skill-result {
+ display:flex; flex:none; align-items:center; justify-content:space-between; gap:6px 15px;
+ padding:6px clamp(9px,3vw,44px); background:#d5eff6; color:#172022;
+ border-bottom:1px solid #637e84; font-size:clamp(12px,1.1vw,16px); line-height:1.25;
+}
+.skill-result-copy {display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 13px; min-width:0;}
+.skill-result-copy>strong {color:#153948;}
+.skill-personal-result {display:grid; justify-items:start; gap:3px; min-width:0;}
+.skill-opponents {display:flex; align-items:baseline; gap:.95em; font-weight:700;}
+.skill-opponent-name {position:relative; display:inline-block; white-space:nowrap;}
+.skill-opponent-name[data-win]::after {
+ content:''; position:absolute; top:50%; left:-9%; width:118%; height:clamp(3px,.115em,6px);
+ border-radius:999px; background:#f34252; transform:translateY(-50%) rotate(-28deg);
+}
+.skill-opponent-description {
+ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+.skill-award-note {min-block-size:1.25em; font-size:.84em; line-height:1.25; font-weight:700;}
+.final-skill .skill-personal-result {justify-items:center;}
+.final-skill .skill-opponents {gap:.45em; font-size:var(--final-title); line-height:1.12; letter-spacing:-.045em;}
+.final-skill .skill-award-note {font-size:clamp(10px,1.5cqw,15px);}
+.skill-result button {
+ flex:none; min-height:27px; padding:3px 8px; color:#172022; background:#f4fafb;
+ border:1px solid #48666f; border-radius:3px; font:inherit; font-weight:700; white-space:nowrap;
+}
+#fpsSkillResult {margin:10px 0 0; padding:8px;}
+.skill-awards {margin-top:16px; padding-top:10px; border-top:1px solid #abbcaf; scroll-margin-top:8px;}
+.skill-awards h3 {font-size:1.22em;}
+.skill-awards ul {padding:0; margin:0; list-style:none;}
+.skill-awards li+li {border-top:1px solid #d3d7d4;}
+.skill-awards li {padding:8px 0;}
+.skill-awards :is(h3,h4,p) {margin:0 0 4px;}
+.skill-awards .skill-winners {font-weight:700; color:#123b51;}
+
+.has-final-highlights {container-type:inline-size;}
+.final-highlights {
+ --final-divider:#495d58;
+ --final-title:clamp(15px,4.05cqw,49px);
+ --final-detail:clamp(11px,1.65cqw,18px);
+ display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+ color:#f6edd7; text-align:center;
+}
+.final-highlights.two {grid-template-columns:repeat(2,minmax(0,1fr));}
+.final-highlight {
+ display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:.24rem;
+ min-width:0; padding:clamp(4px,.95cqw,14px) clamp(4px,1.45cqw,18px);
+}
+.final-highlight + .final-highlight {border-inline-start:1px solid var(--final-divider);}
+.final-highlight h3 {
+ color:inherit; font-size:var(--final-title); font-weight:700; line-height:1.12;
+ letter-spacing:-.045em; word-break:keep-all;
+}
+.final-highlight p {margin:0; color:inherit; font-size:var(--final-detail); line-height:1.25; overflow-wrap:anywhere;}
+.final-highlight .final-highlight-value {
+ font-size:clamp(18px,3.3cqw,43px); font-weight:700; font-variant-numeric:tabular-nums; line-height:1.02;
+}
+.final-team {color:#ffe3a7;}
+.final-own {color:#b6ead1;}
+.final-skill {color:#bce5f8;}
+.final-skill button {
+ font-size:var(--final-detail); padding:2px 7px; min-height:24px; line-height:1.2; margin-top:1px;
+}
+.skill-result.has-final-highlights {display:block; background:#e4f1f4; padding-block:4px 6px;}
+.skill-result.has-final-highlights .final-highlights {
+ --final-divider:#9bb7bb;
+ --final-title:clamp(15px,2.45cqw,34px);
+ --final-detail:clamp(11px,1.3cqw,16px);
+}
+.skill-result.has-final-highlights .final-highlight-value {font-size:clamp(18px,2.2cqw,29px);}
+.skill-result.has-final-highlights .final-highlight {color:#14262e;}
+.skill-result.has-final-highlights .final-own {color:#174336;}
+.skill-result.has-final-highlights .final-skill {color:#235162;}
+#wordFinalHighlights .final-skill button,#wordMessengerHighlights .final-skill button {
+ color:#d6eeff; background:#263d39; border:1px solid #95c2ce; border-radius:3px;
+ font-family:inherit; font-weight:700; white-space:nowrap;
+}
+#room:has(#roomSkillResult.has-final-highlights) .race-result-title {display:none;}
+.fps-results-sheet:has(#fpsSkillResult.has-final-highlights) #fpsResultsTitle {
+ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap;
+}
+@container (max-width:500px) {
+ .final-highlights,.skill-result.has-final-highlights .final-highlights {
+  --final-title:clamp(13px,4cqw,19px); --final-detail:clamp(10px,2.8cqw,13px);
+ }
+ .final-highlight {row-gap:4px;}
+ .final-highlight h3 {overflow-wrap:anywhere;}
+}

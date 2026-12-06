@@ -1,0 +1,10 @@
+.word-ready[hidden],.word-ready-pending[hidden] {display:none !important;}
+.word-ready {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px 10px;}
+.word-ready span {color:var(--arena-muted); font-size:clamp(13px,1.2vw,18px);}
+.word-ready-pending {display:flex; grid-column:1 / -1; align-items:baseline; gap:.55em; color:var(--round-pending,#ffd48a); font-size:clamp(13px,1.2vw,18px);}
+.word-ready-pending b {flex:none;}
+.word-ready-pending span {color:var(--arena-text); overflow-wrap:anywhere;}
+.word-ready button {min-height:44px; padding:7px 13px; font-weight:700;}
+.word-ready-pending ul {display:flex; flex-wrap:wrap; gap:5px 8px; min-width:0; max-block-size:clamp(64px,18dvh,145px); overflow:auto; overscroll-behavior:contain; list-style:none; margin:0; padding:0;}
+.word-ready-pending li {display:flex; align-items:center; gap:.45em; max-width:100%; padding-inline-start:.45em; border:1px solid var(--arena-line);}
+.word-ready-pending button {flex:none; min-height:32px; padding:.3em .5em; font-size:13px;}

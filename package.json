@@ -1,0 +1,21 @@
+{
+  "private": true,
+  "license": "MIT",
+  "dependencies": {
+    "@simplewebauthn/server": "14.1.0",
+    "playwright-core": "1.56.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node serve.cjs",
+    "demo": "node serve.cjs --sample-results",
+    "generate:assets": "node scripts/generate-demo-assets.mjs",
+    "test": "node scripts/run-checks.mjs",
+    "build": "node build-host.mjs"
+  }
+}

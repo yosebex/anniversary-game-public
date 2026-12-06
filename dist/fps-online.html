@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10201c"><title>FPS · 인류의 배신자: 김요망</title><link rel="stylesheet" href="fps-online.css?v=live-kda-1"><link rel="stylesheet" href="fps-landscape.css"><link rel="stylesheet" href="fps-scope.css"><link rel="stylesheet" href="audio-settings.css?v=2"><link rel="stylesheet" href="contribution-ui.css?v=round-three-minutes-1"><link rel="stylesheet" href="event-desk.css?v=round-three-minutes-1"><link rel="stylesheet" href="rehearsal-ui.css?v=1"></head>
+<body><main id="stage">
+<canvas id="view" tabindex="0" aria-label="FPS 전장"></canvas>
+<div class="fps-top">
+  <div class="score" aria-label="팀 처치 수와 남은 시간">
+    <small id="fpsHeatNumber" hidden></small>
+    <div class="team blue"><span id="blueName">요망 팀</span><strong id="blue">0</strong></div>
+    <b id="clock" aria-label="남은 시간">--:--</b>
+    <div class="team red"><strong id="red">0</strong><span id="redName">나리 팀</span></div>
+  </div>
+  <div class="fps-top-actions" role="group" aria-label="경기 메뉴">
+    <button type="button" data-rehearsal-exit hidden>리허설 종료</button>
+    <button type="button" id="fpsPrevious" aria-haspopup="dialog" hidden>직전 라운드 결과</button>
+    <button id="eventFpsButton" type="button" class="event-launch" aria-haspopup="dialog" hidden>행사 운영</button>
+    <button type="button" class="contribution-trigger" id="fpsContribution" aria-haspopup="dialog" hidden></button>
+    <button id="menu" type="button" hidden>경기 설정</button>
+  </div>
+</div>
+<div id="hud" hidden>
+  <div id="scopeView" class="fps-optic" aria-hidden="true" hidden><span></span></div><div id="damage" hidden></div>
+  <div id="crosshair" aria-hidden="true"></div>
+  <div id="waiting">다른 참가자를 기다리는 중</div>
+  <div id="hit" hidden><i aria-hidden="true"></i><b id="hitText"></b></div>
+  <div id="feed" aria-label="최근 득점"></div><canvas id="minimap" width="180" height="180" aria-label="내 위치와 아군 위치가 표시된 지도"></canvas>
+  <div class="bottom">
+    <div id="vitals" class="readout"><span class="caption">체력</span><strong id="hp">100</strong><span id="hurtText" hidden></span>
+      <div class="hp-track" aria-hidden="true"><i id="hpBar"></i></div>
+    </div>
+    <button type="button" id="stats" class="readout" aria-label="경기 전적" aria-controls="fpsLiveBoard" aria-expanded="false"><span class="stats-label">전적</span><span>처치 <b id="kills">0</b></span><span>데스 <b id="deaths">0</b></span><span>도움 <b id="assists">0</b></span></button>
+    <div class="readout kit"><span class="caption" id="ammoLabel">탄약</span><strong id="ammo"></strong><span class="equipment" id="ordnance"></span></div>
+  </div>
+  <div id="weaponSlots" role="group" aria-label="장비 전환" hidden>
+    <button type="button" data-slot="primary" aria-pressed="true"><kbd>1</kbd><span id="primarySlotName">돌격소총</span></button>
+    <button type="button" data-slot="pistol" aria-pressed="false"><kbd>2</kbd>권총</button>
+    <button type="button" data-slot="knife" aria-pressed="false"><kbd>3</kbd>칼</button>
+    <button type="button" data-slot="grenade" aria-pressed="false"><kbd>4</kbd>수류탄</button>
+  </div>
+  <div id="respawn" hidden>재등장 중…</div>
+  <section id="fpsLiveBoard" aria-labelledby="fpsLiveTitle" hidden>
+   <h2 id="fpsLiveTitle">이번 라운드 전적</h2>
+   <table aria-labelledby="fpsLiveTitle">
+    <thead><tr><th scope="col">참가자</th><th scope="col">처치</th><th scope="col">데스</th><th scope="col">도움</th><th scope="col">KDA</th></tr></thead>
+   </table>
+  </section>
+</div>
+<div id="overlay"><div class="panel">
+  <h1 id="title">참가자 연결 중</h1><p id="status">잠시만 기다려 주세요.</p>
+  <div id="fpsEntryCredit" class="fps-entry-credit" hidden></div>
+  <fieldset id="primaryChoice" hidden><legend>내 주무기</legend>
+    <label><input type="radio" name="primary" value="rifle" checked>돌격소총</label>
+    <label><input type="radio" name="primary" value="sniper">저격소총</label>
+  </fieldset>
+  <div class="panel-actions"><button id="connect" hidden>확인하고 연결</button><button id="activate" hidden>게임 화면으로</button><button id="end" hidden>대기실로 돌아가기</button></div>
+  <div class="sound" aria-label="소리 설정"><div id="fpsSoundSettings"></div></div>
+  <p class="help touch-help" hidden></p>
+  <p class="help keys">WASD 이동 · 마우스 조준 · 클릭 공격 · R 재장전 · G 수류탄 · 우클릭 또는 Q 저격 조준경<br>Space 점프 · Shift 달리기 · Ctrl 숙이기 · <kbd>Tab</kbd> 누르는 동안 전적 보기 · <kbd>Esc</kbd> 마우스 해제</p>
+</div></div>
+<section id="fpsResults" aria-labelledby="fpsResultsTitle" hidden>
+ <div class="fps-results-sheet">
+  <header>
+   <div><p id="fpsResultsRound">FPS 경기 결과</p><h1 id="fpsResultsTitle" tabindex="-1"></h1></div>
+   <p id="fpsResultsReturn" role="timer"></p>
+  </header>
+  <section id="fpsSkillResult" class="skill-result" aria-live="polite" hidden></section>
+  <p id="fpsCreditMode" class="fps-credit-note" hidden>연습 경기의 모의 기여도입니다. 시상 기록에는 반영되지 않습니다.</p>
+  <div id="fpsResultsTeams" class="fps-result-teams"></div>
+  <div class="fps-result-actions" hidden id="fpsContinue"><button type="button" id="fpsNext">다음 라운드 준비</button><p id="fpsNextStatus" role="status"></p></div>
+ </div>
+</section>
+<dialog id="fpsRecapDialog" class="fps-results-sheet" aria-labelledby="fpsRecapTitle">
+ <header><h2 id="fpsRecapTitle"></h2><form method="dialog"><button>닫기</button></form></header>
+ <p class="fps-credit-note" id="fpsRecapMode" hidden>연습 경기의 모의 기여도입니다. 시상 기록에는 반영되지 않습니다.</p>
+ <div class="fps-result-teams" id="fpsRecapTeams"></div>
+</dialog>
+<div id="touch" hidden><div id="stick"><span>이동</span></div><div class="touch-buttons"><button data-action="scope" aria-pressed="false" hidden>조준경</button><button data-action="sprint">달리기</button><button data-action="crouch">숙이기</button><button data-action="reload">장전</button><button data-action="grenade">수류탄</button><button data-action="fire">발사</button></div><small id="touchHint">화면 오른쪽을 움직여 조준</small></div>
+<section id="fpsWatch" aria-label="FPS 관전" hidden>
+ <header><div><p id="fpsWatchRound"></p><h1>시청자 팀 관전</h1><p id="fpsWatchCredit" hidden></p></div>
+ <label>관전 시점 <select id="fpsWatchPlayer"></select></label></header>
+ <div class="fps-watch-feed">
+  <img id="fpsWatchFrame" alt="선택한 시청자 팀 선수의 시점" hidden>
+  <span class="watch-reticle" aria-hidden="true">+</span>
+  <p id="fpsWatchStatus">선수 입장을 기다리고 있습니다.</p>
+ </div>
+ <aside><h2>전체 채팅</h2><div id="fpsWatchMessages" role="log" aria-live="polite"></div>
+ <form id="fpsWatchForm"><input id="fpsWatchText" maxlength="200" aria-label="채팅 내용" placeholder="메시지를 입력해 주세요"><button>전송</button></form>
+ <small id="fpsWatchChatStatus" role="status"></small></aside>
+</section>
+</main><script src="rehearsal-ui.js?v=1"></script><script src="audio-settings.js?v=concert-mix-1"></script><script src="lab-core.js?v=polite-copy-1"></script><script src="fps-layouts.js?v=round-rotation-1"></script><script src="fps-core.js?v=round-rotation-1"></script><script src="fps-online-core.js?v=role-rehearsal-1"></script><script src="contribution-ui.js?v=official-awards-2"></script><script src="event-desk.js?v=4"></script><script type="module" src="fps-online.js?v=relay-connect-2"></script></body></html>

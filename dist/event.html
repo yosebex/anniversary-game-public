@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content"><meta name="theme-color" content="#102033"><title>인류의 배신자: 김요망</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="console.css"><link rel="stylesheet" href="event.css?v=territory-1">
+<script src="audio-settings.js?v=concert-mix-1"></script><script defer src="console-shell.js?v=polite-copy-1"></script><link rel="stylesheet" href="audio-settings.css?v=2"></head><body>
+<script>const requestedGame=new URLSearchParams(location.search).get('game');if(requestedGame==='territory')location.replace('lobby.html');else document.body.dataset.console=['code','racing'].includes(requestedGame)?requestedGame:'code';</script>
+<main><button id="eventStart" class="primary">경기 시작</button><button id="eventAbort" disabled>즉시종료</button>
+<section id="eventSurface">
+<div class="event-score"><div><span id="teamCaption">인간 팀</span><strong id="teamMetric">0</strong></div><div class="round-readout"><b id="eventPhase">대기</b><span id="eventClock"></span><span id="territoryGap" hidden></span></div><div><span id="aiCaption">AI 팀</span><strong id="aiMetric">0</strong></div></div>
+<section class="event-stage" tabindex="0" id="eventStage" aria-label="게임 화면">
+<canvas id="areaCanvas" width="1024" height="600" hidden aria-label="두 팀의 땅과 이동 경로"></canvas>
+<canvas id="kartCanvas" hidden aria-label="3D 카트 경주"></canvas>
+<div id="gameBanner" role="status" hidden></div>
+<section id="quiz" hidden><div class="quiz-head"><b id="quizSeat"></b><span id="quizCount"></span></div><h2 id="quizTask"></h2><section id="quizResult" aria-label="공개된 제시어" aria-live="polite" hidden></section><ol id="quizLog" aria-label="질문과 답"></ol>
+<form id="pickForm" hidden><label class="sr-only" for="pickWord">비밀 제시어</label><input id="pickWord" type="password" placeholder="제시어를 자유롭게 입력해 주세요" maxlength="80" autocomplete="off" required><button class="primary">출제</button></form>
+<div id="quizMove" aria-live="polite" hidden></div>
+<div id="quizReply" role="group" aria-label="나리의 질문 또는 추측에 답하기" hidden>
+ <button type="button" data-kind="question" data-answer="예">예</button>
+ <button type="button" data-kind="question" data-answer="아니오">아니오</button>
+ <button type="button" data-kind="question" data-answer="애매함">애매함</button>
+ <button type="button" data-kind="guess" data-answer="정답" class="primary" hidden>정답</button>
+ <button type="button" data-kind="guess" data-answer="오답" hidden>오답</button>
+</div>
+<form id="askForm" hidden><label class="sr-only" for="askText">예 또는 아니오로 답할 자유 질문</label><input id="askText" maxlength="160" placeholder="예 또는 아니오로 답할 질문을 입력해 주세요" autocomplete="off" required><button class="primary">질문</button></form>
+<form id="guessForm" hidden><label class="sr-only" for="guessWord">정답 추론</label><input id="guessWord" placeholder="정답을 자유롭게 입력해 주세요" autocomplete="off" maxlength="80" required><button>정답 제출</button></form>
+<button type="button" id="quizNext" class="primary" hidden>이번엔 내가 맞히기</button>
+<p id="quizNotice" role="status"></p><button type="button" id="quizRetry" hidden>다시 시도</button>
+<a id="quizLogin" href="lobby.html" hidden>대기실로</a></section>
+</section>
+<div id="eventControls"></div><p id="eventHint" role="status"></p>
+</section>
+<section id="eventSettings"><label>인간 팀 인원<select id="eventCount"><option value="1">1명 · 나 혼자</option><option value="4" selected>4명 · 나와 봇 3명</option><option value="10">10명 · 나와 봇 9명</option></select></label><label>난이도<select id="eventDifficulty"><option value="easy">쉬움</option><option selected value="normal">보통</option><option value="hard">어려움</option></select></label><label class="check"><input type="checkbox" id="eventAuto">내 자리도 자동 진행</label></section>
+<section id="eventRules"></section><ol id="eventResults"></ol><button id="eventExport" disabled>경기 기록 저장</button>
+<aside><div id="eventChatLog" class="chat-log" role="log" aria-label="개나리와 대화"></div><div class="boss-controls"><small role="status">음성 확인 중</small><label><input type="checkbox" checked>개나리 음성</label><button type="button" hidden>다시 듣기</button></div>
+<form id="eventChatForm" class="chat-entry"><input id="eventChatInput" autocomplete="off" maxlength="200" placeholder="개나리에게 한마디…" aria-label="개나리에게 한마디"><button aria-label="전송">↑</button></form></aside></main>
+<script src="lab-core.js?v=rhythm-impact-1"></script><script src="territory-duel.js?v=territory-1"></script><script src="boss-chat.js?v=polite-copy-1"></script><script type="module" src="event.js?v=event-title-1"></script></body></html>
+

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#88d7fc"><title>인류의 배신자: 김요망</title><link rel="stylesheet" href="console.css"><link rel="stylesheet" href="lobby.css?v=award-layout-1"><link rel="stylesheet" href="round-ready.css?v=1"><link rel="stylesheet" href="lobby-poster.css?v=broadcast-final-1"><link rel="stylesheet" href="contribution-ui.css?v=room-header-layout-1"><link rel="stylesheet" href="tetris-match.css?v=tetris-round-pace-1"><link rel="stylesheet" href="audio-settings.css?v=rhythm-anniversary-1"><link rel="stylesheet" href="rhythm-bindings.css?v=rhythm-note-click-1"><link rel="stylesheet" href="rhythm-extras.css?v=3"><link rel="stylesheet" href="race-garage.css?v=1"><link rel="stylesheet" href="race-play.css?v=race-recovery-1"><link rel="stylesheet" href="territory-online.css?v=relay-2"><script src="rhythm-calibration.js?v=5"></script><link rel="stylesheet" href="event-desk.css?v=room-header-layout-1"><link rel="stylesheet" href="rehearsal-ui.css?v=1"></head>
+<body>
+<section id="entry" class="entry">
+ <div class="event-poster">
+  <p class="event-signature"><i class="spark" aria-hidden="true"></i>요망의 4주년</p>
+  <h1 class="poster-title" aria-label="인류의 배신자: 김요망"><span class="poster-matchup">인류의 배신자<span class="poster-colon">:</span></span> <span class="poster-subtitle">김요망</span></h1>
+  <div class="poster-orbit" aria-hidden="true"><i class="spark"></i></div>
+  <div class="portrait-disc" aria-hidden="true"></div>
+  <img class="poster-yomang" src="yomang-poster.png" width="1122" height="1402" alt="김요망">
+  <img class="poster-nari" src="nari-2026.png" width="1122" height="1402" alt="개나리" fetchpriority="high">
+  <div class="poster-signoff" aria-hidden="true"><span></span><i class="spark"></i></div>
+ </div>
+ <div class="entry-desk">
+  <div class="entry-sheet">
+   <h2 id="entryTitle">대기실 입장</h2>
+   <p class="nickname-note">공개 데모입니다. <a href="/lab.html?game=rhythm">리듬게임 체험</a></p>
+   <p id="practiceEntryHelp" class="nickname-note" hidden>새 연습방은 시청자 10명으로 시작합니다. 2명씩 교대하며 3분씩 5라운드를 진행합니다. <a href="fps.html?mode=equipment">무기 개별 테스트</a></p>
+   <form id="entryForm">
+    <label for="nickname">닉네임</label>
+    <input id="nickname" maxlength="16" autocomplete="nickname" required placeholder="데모 닉네임" aria-describedby="nicknameNote">
+    <p id="nicknameNote" class="nickname-note">데모에 사용할 닉네임을 입력해 주세요.</p>
+    <label for="code">입장 코드</label>
+    <input id="code" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="4자리 영문·숫자">
+    <fieldset id="entryTeams" hidden disabled><legend>참가 팀</legend><div class="entry-team-options"><label><input type="radio" name="entryTeam" value="blue" required> 요망 팀</label><label><input type="radio" name="entryTeam" value="red" required> 나리 팀</label></div><p id="teamEntryNote">팀별 동료는 최대 5명입니다. 처음 선택한 팀은 고정되며, 같은 브라우저에서 재입장할 수 있습니다.</p></fieldset>
+    <button type="submit" id="joinRoom" class="primary entry-primary">참가하기<span class="entry-arrow" aria-hidden="true">↗</span></button>
+   </form>
+   <button type="button" id="eventPrediction" class="event-prediction-link" aria-haspopup="dialog">승부 예측 · 내 행사 기록</button>
+   <div class="entry-rehearsals" id="entryRehearsals" role="group" aria-label="행사 리허설" hidden>
+    <button type="button" data-rehearsal-role="host" aria-haspopup="dialog">요망 리허설</button>
+    <button type="button" data-rehearsal-role="viewer" aria-haspopup="dialog">시청자 리허설</button>
+   </div>
+   <p id="entryNotice" role="status"></p>
+   <button type="button" class="event-prediction-link" data-rehearsal-exit hidden>리허설 종료</button>
+   <div class="entry-host"><span>로컬 데모 · 진행자</span><div><button type="button" id="eventHostEntry" aria-haspopup="dialog">행사 운영</button><button type="button" id="randomCode">코드 만들기</button><button type="button" id="createRoom">대기실 만들기</button></div></div>
+  </div>
+ </div>
+</section>
+<dialog id="rehearsalDialog" class="rehearsal-dialog" aria-labelledby="rehearsalTitle">
+ <form id="rehearsalForm">
+  <h2 id="rehearsalTitle"></h2>
+  <p id="rehearsalRoleHelp"></p>
+  <label id="rehearsalNicknameLabel">참가 닉네임<input id="rehearsalNickname" maxlength="16" autocomplete="nickname" required></label>
+  <label>시작 종목<select id="rehearsalGame">
+   <option value="word">끝말잇기</option><option value="fps">FPS</option><option value="tetris">블록 배틀</option><option value="rhythm">리듬게임</option><option value="racing">레이싱</option>
+  </select></label>
+  <p class="rehearsal-record-note">경기 결과와 행사 운영 기록은 이 리허설에만 저장됩니다.</p>
+  <p id="rehearsalStatus" role="status"></p>
+  <div class="rehearsal-actions"><button type="button" id="rehearsalCancel">취소</button><button type="submit" id="rehearsalStart" class="primary">리허설 시작</button></div>
+ </form>
+</dialog>
+<dialog id="hostDialog"><form id="hostForm"><h2>진행자 인증</h2><p>등록한 패스키나 기존 인증키로 방을 만들 수 있습니다.</p><button type="button" id="passkeyCreate" class="primary">패스키로 대기실 만들기</button><label>진행자 인증키<input id="hostSecret" type="password" autocomplete="off" required></label><p>처음 한 번은 인증키를 입력하고 이 기기의 패스키를 등록해 주세요.</p><div class="host-actions"><button type="button" id="registerPasskey">패스키 등록</button><button type="button" id="cancelHost">취소</button><button>인증키로 만들기</button></div><p id="passkeyStatus" role="status"></p></form></dialog>
+<main id="room" hidden>
+ <div class="room-top">
+ <header class="room-header">
+  <div class="room-header-main">
+   <div class="room-identity"><span class="eyebrow"><i class="spark" aria-hidden="true"></i>인류의 배신자: 김요망</span><h1 id="roomTitle">대기실</h1><button type="button" id="eventRoomButton" class="event-room-button event-launch" aria-haspopup="dialog" hidden>행사 운영</button></div>
+  <div class="room-code" id="roomCodeGroup"><span>입장 코드</span><strong id="roomCode"></strong><button type="button" id="copyCode" aria-label="입장 코드 복사">복사</button></div>
+  </div>
+  <button type="button" id="matchTools" aria-expanded="false" aria-controls="roomCodeGroup eventMobileButton openMusic fullScreen">경기 설정</button>
+  <div class="room-actions"><button id="eventMobileButton" type="button" class="event-launch" aria-haspopup="dialog" hidden>행사 운영</button><button type="button" class="contribution-trigger" id="roomContribution" aria-haspopup="dialog" hidden></button><button type="button" id="openMusic">소리 설정</button><button type="button" id="fullScreen">전체 화면</button><button type="button" id="returnToLobby" hidden>대기실로</button><button type="button" id="leaveRoom">나가기</button></div>
+ </header>
+ <section id="roomSkillResult" class="skill-result" aria-live="polite" hidden></section>
+ <p class="block-gesture-help">내 보드를 탭하면 회전합니다. 좌우로 밀면 이동하고 위로 밀면 보관합니다. 아래로 천천히 밀면 한 칸씩 내리고 빠르게 쓸면 즉시 낙하합니다.</p>
+ <section class="word-messenger-status" aria-label="끝말잇기 진행 상황">
+  <span id="wordMessengerTurn" aria-live="polite">경기 준비 중</span>
+  <strong id="wordMessengerLetter"></strong>
+  <section id="wordMessengerHighlights" aria-label="최종 결과 요약" hidden></section>
+  <output id="wordMessengerTime" aria-label="남은 시간" aria-live="off"></output>
+  <i id="wordMessengerBar" aria-hidden="true"></i>
+  <p id="wordMessengerOwnRanks" class="word-own-ranks" role="status" hidden><span class="word-own-rank-label">내 순위</span><span>이번 라운드 <b class="word-own-rank-round"></b></span><span>누적 <b class="word-own-rank-total"></b></span></p>
+ </section>
+ </div>
+ <fieldset class="lobby-pages" aria-label="대기실 보기">
+  <label><input type="radio" id="lobbyRosterPage" name="lobbyPage" checked aria-controls="lobbyView">참가자</label>
+  <label><input type="radio" id="lobbyChatPage" name="lobbyPage" aria-controls="chatPanel">채팅</label>
+  <button type="button" id="openLobbyInfo" aria-haspopup="dialog">참가 안내<span id="lobbyToolLabel"> · 도구</span></button>
+ </fieldset>
+ <dialog id="lobbyInfoDialog" aria-label="대기실 안내"><form method="dialog"><button type="submit">닫기</button></form></dialog>
+ <div class="layout">
+ <section class="main-panel">
+  <div id="lobbyView">
+<div class="section-head"><h2>참가자</h2><div id="gameChoice" hidden><label>종목 <select id="gameSelect"><option value="word">끝말잇기</option><option value="fps">FPS</option><option value="tetris">블록 배틀</option><option value="rhythm">리듬게임</option><option value="racing">레이싱</option></select></label><label>경기 방식 <select id="matchFormat"><option value="alliance">AI 팀 vs 시청자 팀</option><option value="teams">6대6 팀전</option><option value="duel">나리와 1대1</option></select></label><label id="fpsWeaponChoice" hidden>맵 <select id="lobbyFpsWeapon"><option value="studio">온에어 스튜디오 · 종합전</option><option value="pistol">권총 · 교차로</option><option value="rifle">돌격소총 · 삼중 통로</option><option value="sniper">저격소총 · 평행선</option><option value="grenade">수류탄 · 분할 광장</option><option value="knife">칼 · 쌍고리</option></select></label><label id="rhythmSongChoice" hidden>곡 <select id="lobbyRhythmSong"></select></label><label id="raceTrackChoice" hidden>코스 <select id="lobbyRaceTrack"></select></label></div><span id="guestGame"></span><button id="openRhythmSetup" type="button" aria-haspopup="dialog" hidden>내 연주 설정</button><button id="openRaceGarage" type="button" aria-haspopup="dialog" hidden>내 차고</button></div>
+   <div class="teams">
+    <section>
+     <div class="team-head blue"><h3 id="blueTeamTitle">요망 팀</h3><span id="blueSeatCount" class="team-seat-count"></span></div>
+     <div id="bluePlayers" class="players"></div>
+    </section>
+    <section>
+     <div class="team-head red">
+      <h3 id="redTeamTitle">나리 팀</h3>
+      <div class="audience-controls">
+       <span id="redSeatCount" class="team-seat-count"></span>
+       <label id="audienceBotOption" hidden><input type="checkbox" id="audienceBots">빈자리 봇 채우기</label>
+      </div>
+     </div>
+     <div id="redPlayers" class="players"></div>
+    </section>
+   </div>
+   <div id="lobbyInfo" aria-label="대기실 안내"><details id="hostTools" hidden><summary>진행자 도구</summary>
+    <div class="host-links">
+     <button id="workbenchButton">캐릭터 작업대</button><button data-solo-duel="code">나리와 스무고개</button><button data-solo-duel="racing">보스 추격전 1대1</button>
+     <label id="blockAudienceOption" hidden>블록 배틀 봇 테스트
+      <select id="blockAudienceSize"><option value="1">혼자서 2대1</option><option value="10">빈자리 모두 채우기</option></select>
+     </label>
+    </div>
+   </details>
+   <p id="rosterHelp" class="roster-help">빈자리는 봇이 채웁니다. 경기 중에 입장하면 해당 자리의 진행 상태를 이어받습니다.</p></div><div class="lobby-footer"><button type="button" id="eventRoomMode" aria-haspopup="dialog" hidden>연습 경기</button><span id="readyStatus"></span><button id="saveRecord" hidden>경기 기록 저장</button><button id="readyButton" class="primary" hidden>준비</button><button id="startButton" class="primary" hidden>시작</button></div>
+  </div>
+  <div id="gameView" hidden><div class="game-head"><strong id="gameTitle"></strong>
+   <b id="blockRoundLabel" hidden></b><button type="button" id="eventBoardButton" aria-haspopup="dialog" hidden>행사 운영</button>
+   <span id="gameInfo"></span><button type="button" id="openWordRanking" hidden>순위 보기</button><button id="openDictionary" hidden>사전 보기</button><button id="endGame" hidden>즉시종료</button></div><div id="gameContent"></div><div id="gameControls"></div><p id="gameNotice" role="status"></p></div>
+  <section id="roomTerritoryGame" aria-label="영역 탈환전" hidden></section>
+  <section id="roomRaceGame" aria-label="레이싱" hidden></section>
+  <iframe id="roomRhythmGame" title="리듬게임 온라인 경기" allow="autoplay" hidden></iframe>
+  <p id="roomNotice" role="status"></p>
+ </section>
+ <aside class="chat-panel" id="chatPanel"><div class="chat-head"><h2>채팅</h2><button id="wordChatToggle" type="button" aria-expanded="false" aria-controls="messages chatForm">채팅 <small id="wordChatPreview" aria-hidden="true"></small></button><span id="lobbyChatHint">@로 개나리 부르기</span><span id="wordComposerAnswerLabel" aria-hidden="true">답안</span></div><p id="wordMessengerScore"></p><div id="messages" role="log"></div><form id="chatForm"><input id="chatInput" type="text" maxlength="200" enterkeyhint="send" autocomplete="off" placeholder="대화를 입력해 주세요" aria-label="대화 입력"><button class="primary" id="chatSubmit">전송</button></form></aside>
+ <details id="wordAi" class="word-ai" hidden>
+  <summary><b>AI 판단 기록</b><span id="wordAiLatest"></span></summary>
+  <ol id="wordDecisions" aria-label="최근 판단부터 표시"></ol>
+ </details>
+ </div>
+</main>
+<template id="wordTemplate">
+ <div class="word-view">
+  <section id="wordTurnQueue" class="word-turn-queue" aria-label="이번 라운드 차례" hidden>
+   <div class="word-turn-guide">
+    <details><summary>차례 순서</summary><p id="wordTurnRule"></p></details>
+    <button type="button" id="wordMyNextTurn" aria-controls="wordTurnSeats"></button>
+   </div>
+   <ol id="wordTurnSeats" tabindex="0" aria-label="현재부터 이어지는 차례"></ol>
+  </section>
+  <section class="word-board" aria-label="끝말잇기 게임판">
+   <div class="word-board-head">
+    <div class="word-scores"><div><span id="wordBlueName">요망 팀</span><b id="wordBlue">0</b></div><div><span id="wordRedName">나리 팀</span><b id="wordRed">0</b></div></div>
+    <p class="turn" id="wordTurn" role="status"></p>
+   </div>
+   <strong id="wordLast"></strong>
+   <section id="wordFinalHighlights" aria-label="최종 결과 요약" hidden></section>
+   <section id="wordRanking" class="word-ranking" aria-label="개인 순위" hidden></section>
+   <div class="word-notes">
+    <p id="wordNext"><span id="wordNextLabel"></span> <b id="wordNextLetter"></b></p>
+    <p id="wordOutcome" role="status"></p>
+    <div id="wordNari" hidden><img src="nari-2026.png" alt=""><p><b>개나리</b><span id="wordNariLine"></span></p></div>
+   </div>
+  </section>
+  <div class="word-entry">
+   <div class="word-time">
+    <div class="word-clock-caption"><span id="wordClockLabel" aria-live="polite">남은 시간</span>
+     <details id="wordMistakes" hidden><summary aria-label="최근 오답 기록"><span id="wordFeedback" role="status"></span></summary><ol id="wordMistakeList" aria-label="최근 오답부터 표시"></ol></details>
+    </div>
+    <output id="wordTime" role="timer" aria-labelledby="wordClockLabel" aria-live="off"></output>
+   </div>
+   <div class="word-meter" aria-hidden="true"><i id="wordBar"></i></div>
+   <button type="button" id="pauseWordBreak" hidden>휴식 일시정지</button>
+   <button type="button" id="skipWordBreak" hidden>휴식 건너뛰기</button>
+   <form id="wordForm"><input id="wordAnswer" type="text" enterkeyhint="send" autocapitalize="none" spellcheck="false" maxlength="100" autocomplete="off" aria-label="이어갈 단어" aria-describedby="wordFeedback" disabled><button class="primary" disabled>입력</button></form>
+  </div>
+ </div>
+</template>
+<template id="roundReadyTemplate">
+ <div class="word-ready" id="wordReadyPanel" hidden>
+  <span id="wordReadyCount" role="status"></span>
+  <button type="button" id="wordReadyButton" class="primary">다음 라운드 준비</button>
+  <div class="word-ready-pending" id="wordReadyPending" hidden>
+   <b>미준비</b><ul id="wordReadyNames" aria-label="미준비 참가자"></ul>
+  </div>
+ </div>
+</template>
+<dialog id="rhythmSetupDialog" aria-labelledby="rhythmSetupTitle">
+ <form id="rhythmSetupForm">
+  <h2 id="rhythmSetupTitle">내 연주 설정</h2>
+  <label>악보 난이도 <select id="lobbyRhythmDifficulty"><option value="easy">쉬움</option><option value="normal">보통</option><option value="hard">어려움</option><option value="ex">EX</option></select></label>
+  <p id="rhythmDifficultyStatus" role="status"></p>
+  <label>노트 배속 (×) <input id="lobbyRhythmSpeed" type="number" min="0.5" max="12.4" step="0.1" required></label>
+  <label>노트 싱크 (ms) <input id="lobbyRhythmOffset" type="number" min="-700" max="700" step="1" required></label>
+  <button type="button" id="lobbyAutoSync">싱크 자동 보정</button>
+  <fieldset id="lobbyRhythmHitSound" class="rhythm-hit-sound"><legend>노트 타격음</legend></fieldset>
+  <label hidden>스킨 <select id="lobbyRhythmSkin"></select></label>
+  <fieldset id="lobbyRhythmBindings" class="rhythm-bindings"><legend>레인별 연주 키</legend></fieldset>
+  <small>음수는 노트를 앞당기고 양수는 늦춥니다. 설정은 다음 연주부터 적용됩니다.</small>
+  <small>연주 중에는 Page Up / Page Down으로 노트 배속을 0.1×씩 조절할 수 있습니다.</small>
+  <p id="rhythmSetupNotice" role="status"></p>
+  <div class="dictionary-head"><button id="closeRhythmSetup" type="button">취소</button><button id="saveRhythmSetup" class="primary" type="submit">적용</button></div>
+ </form>
+</dialog>
+<dialog id="musicDialog"><div class="dictionary-head"><h2>소리 설정</h2><button type="button" id="closeMusic">닫기</button></div><div id="musicControls"></div><label><input id="nariVoiceEnabled" type="checkbox" checked> 개나리 음성</label></dialog>
+<dialog id="fullscreenHelp" aria-labelledby="fullscreenHelpTitle" aria-describedby="fullscreenStatus">
+ <h2 id="fullscreenHelpTitle">전체 화면</h2>
+ <p id="fullscreenStatus"></p>
+ <div id="fullscreenSafariHelp" hidden>
+  <p>지금 보고 있는 탭에서는 Safari의 <strong>페이지 메뉴 → 더 보기 → 도구 막대 가리기</strong>로 화면을 넓힐 수 있습니다.</p>
+  <p>다음부터 주소 막대 없이 이용하려면 <strong>공유 → 홈 화면에 추가</strong>를 눌러 주세요. <strong>웹 앱으로 열기</strong>가 보이면 켠 뒤, 홈 화면 아이콘에서 게임을 열어 주세요.</p>
+ </div>
+ <form method="dialog"><button autofocus>닫기</button></form>
+</dialog>
+<dialog id="wordRankingDialog" aria-label="개인 순위"><form class="dictionary-head" method="dialog"><button autofocus>닫기</button></form><div id="wordRankingDialogContent"></div></dialog>
+<dialog id="dictionaryDialog"><div class="dictionary-head"><h2>끝말잇기 사전</h2><button type="button" id="closeDictionary">닫기</button></div><p>입력한 글자로 시작하는 단어를 찾을 수 있습니다.</p><input id="dictionarySearch" aria-label="단어의 시작 글자" placeholder="시작 글자 입력" autocomplete="off"><p id="dictionaryCount" role="status"></p><button type="button" id="retryDictionary" hidden>다시 시도</button><div id="dictionaryResults"></div><p>국립국어원 표준국어대사전·우리말샘·한국어기초사전 · <a href="DICTIONARY-LICENSE.txt" target="_blank" rel="noopener">출처 및 이용 조건</a></p></dialog>
+<div id="bossBridge" hidden><div class="boss-controls"><small role="status"></small><button type="button" hidden>다시 듣기</button></div><form id="bossForm"><input id="bossInput"><button>전송</button></form></div>
+<script src="rehearsal-ui.js?v=1"></script><script src="audio-settings.js?v=concert-mix-1"></script><script src="word-audio.js?v=submit-drums-1"></script><script src="dictionary-data.js?v=opendict-1"></script><script src="dictionary-basic.js?v=1"></script><script src="ai-lexicon.js"></script><script src="core.js?v=word-ready-1"></script><script src="tetris-core.js?v=piece-input-2"></script><script src="tetris-prediction.js?v=piece-input-2"></script><script src="tetris-controls.js?v=team-elimination-1"></script><script src="tetris-commentary.js"></script><script src="boss-chat.js?v=word-round-ux-1"></script><script src="word-commentary.js?v=word-round-ux-1"></script><script src="word-credit.js?v=host-comparison-2"></script><script src="multiplayer-games.js?v=piece-input-2"></script><script src="rhythm-skins.js?v=1"></script><script src="rhythm-controls.js?v=rhythm-note-click-1"></script><script src="contribution-ui.js?v=fps-rehearsal-1"></script><script src="event-desk.js?v=4"></script><script type="module" src="lobby.js?v=race-recovery-1"></script>
+</body></html>
+

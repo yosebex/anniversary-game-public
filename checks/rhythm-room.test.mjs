@@ -1,0 +1,217 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {DatabaseSync} from 'node:sqlite';
+import {roomApi} from '../server/lobby.mjs';
+import {currentRhythmChartVersion} from '../server/rhythm-match.mjs';
+
+const db=new DatabaseSync(':memory:');
+db.exec(await readFile(new URL('../drizzle/0000_arena_rooms.sql',import.meta.url),'utf8'));
+const DB={prepare(sql){return {bind(...args){return {
+ async first(){return db.prepare(sql).get(...args)||null;},
+ async run(){return {meta:{changes:Number(db.prepare(sql).run(...args).changes)}};}
+};}};}};
+const env={DB,LOCAL_TRUSTED:true},code='RHYTHM6';
+const send=async(path,options)=>{
+ const response=await roomApi(new Request('https://arena.test/api/room/'+path,options),env);
+ return {...await response.json(),httpStatus:response.status};
+};
+const post=(path,token,data={})=>send(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,token,...data})});
+const state=token=>send('state?code='+code,{headers:{Authorization:'Bearer '+token}});
+const originalNow=Date.now;
+let now=originalNow();
+Date.now=()=>now;
+try{
+ const host=await post('create',null,{nickname:'요망'});
+ const guest=await post('join',null,{nickname:'합주 참가자',team:'red'});
+ assert.equal((await post('game',guest.token,{game:'rhythm'})).httpStatus,403);
+ const lobby=await post('game',host.token,{game:'rhythm'});
+ assert.equal(lobby.game,'rhythm');
+ assert.equal(lobby.rhythmChartVersion,currentRhythmChartVersion);
+ assert.equal(lobby.rhythmSongId,'intro');
+ assert.deepEqual(lobby.rhythmSongs.map(song=>song.id),['intro','sul-dambae','agg','inbusaeng','haengs','outro']);
+ assert.equal((await post('rhythm-song',guest.token,{songId:'agg'})).httpStatus,403);
+ assert.equal((await post('rhythm-song',host.token,{songId:'intro'})).rhythmSongId,'intro');
+ assert.equal((await post('rhythm-song',host.token,{songId:'unknown'})).httpStatus,403);
+ assert.equal((await post('rhythm-song',host.token,{songId:'agg'})).rhythmSongId,'agg');
+ assert.equal((await post('rhythm-config',guest.token,{difficulty:'ex',playerId:host.playerId})).rhythmDifficulty,'ex');
+ assert.equal((await state(host.token)).rhythmDifficulty,'normal');
+ assert.equal((await post('rhythm-config',host.token,{difficulty:'toString'})).httpStatus,403);
+ assert.equal((await post('rhythm-config',host.token,{difficulty:'hard'})).rhythmDifficulty,'hard');
+ assert.equal((await post('start',host.token)).httpStatus,409);
+ assert.equal((await post('ready',guest.token,{ready:true})).httpStatus,200);
+ // A requested full set must never silently start a V1 single song.
+ assert.equal((await post('start',host.token,{rhythmSet:true,rhythmChartVersion:currentRhythmChartVersion+1})).httpStatus,409);
+ assert.equal((await state(host.token)).phase,'lobby');
+ assert.equal((await post('rhythm-config',guest.token,{difficulty:'easy'})).httpStatus,409);
+ const started=await post('start',host.token);
+ const joined=await state(guest.token);
+ assert.equal(joined.matchId,started.matchId);
+ assert.equal(joined.match.started,now+6000);
+ assert.equal(joined.match.status,'countdown');
+ assert.equal(joined.match.chartVersion,1);
+ assert.equal(joined.match.songId,'agg');
+ assert.equal((await post('rhythm-song',host.token,{songId:'haengs'})).httpStatus,403);
+ assert.equal(joined.match.difficulty,'ex');
+ assert.equal(started.match.difficulty,'hard');
+ assert.equal((await post('rhythm-config',host.token,{difficulty:'ex'})).httpStatus,403);
+ assert.deepEqual(joined.match.teams,{blue:0,red:0});
+ assert.deepEqual(['blue','red'].map(team=>joined.match.seats.filter(seat=>seat.team===team).length),[6,6]);
+ assert.equal(joined.match.seats.filter(seat=>seat.bot).length,10);
+ assert.ok(joined.match.seats.some(seat=>seat.name==='개나리'&&seat.bot&&seat.boss));
+ assert.equal(joined.serverTime,now);
+ assert.equal((await post('snapshot',host.token,{matchId:started.matchId,match:{game:'rhythm'}})).httpStatus,403);
+ const score=(token,sequence,events,offsetMs=0,matchId=started.matchId)=>post('rhythm-score',token,{matchId,sequence,events,offsetMs});
+ const chart=globalThis.ArenaRhythmSong.charts.hard;
+ const exChart=globalThis.ArenaRhythmSong.charts.ex;
+ const asTeamScore=(raw,chart)=>Math.round(raw*10000/chart.length*(chart===exChart?1.30:1.20));
+ const exNote=exChart.findIndex(([at,,end],i)=>end===undefined&&chart[i]?.[0]!==at&&at<4000);
+ assert.notEqual(exNote,-1);
+ const guestAt=exChart[exNote][0]-120;
+ assert.equal((await score(host.token,1,[{at:chart[0][0],note:0,delta:0}])).httpStatus,409);
+ now=started.match.started+Math.max(chart[0][0],guestAt)+100;
+ const [a,b]=await Promise.all([score(host.token,1,[{at:chart[0][0],note:0,delta:0}]),score(guest.token,1,[{at:guestAt,note:exNote,delta:0}],-120)]);
+ assert.equal(a.httpStatus,200);
+ assert.equal(b.httpStatus,200);
+ let shared=(await state(host.token)).match;
+ const firstHost=asTeamScore(100,chart),firstGuest=asTeamScore(100,exChart);
+ assert.deepEqual(shared.scores.map(s=>s.score),[firstHost,firstGuest]);
+ assert.ok(shared.teams.blue>firstHost&&shared.teams.red>firstGuest);
+ assert.ok(shared.seats.some(slot=>slot.bot&&slot.cues.length));
+ assert.equal(shared.seats.filter(slot=>slot.team==='blue').reduce((sum,slot)=>sum+slot.score,0),shared.teams.blue);
+ assert.equal(shared.scoreSeq,1);
+ assert.equal(shared.scoreOffset,0);
+ assert.deepEqual(shared.seats.find(slot=>slot.id===host.playerId).judgement,{at:chart[0][0],result:'perfect'});
+ assert.ok(shared.seats.some(slot=>slot.bot&&slot.judgements.length));
+ assert.ok(shared.scores.every(s=>!Object.hasOwn(s,'credited')));
+ assert.equal((await score(host.token,1,[{at:chart[0][0],note:0,delta:0}])).match.scores.find(s=>s.id===host.playerId).score,firstHost);
+ assert.equal((await score(host.token,2,[{at:chart[0][0],note:0,delta:0}],5)).httpStatus,409);
+ const held=chart.findIndex(([, , end])=>end!==undefined);
+ const [head,,tail]=chart[held];
+ now=started.match.started+head+100;
+ const holdStarted=await score(host.token,2,[{at:head,note:held,delta:0,hold:'start'},{at:head,note:held,delta:0,hold:'start'}]);
+ assert.equal(holdStarted.match.scores.find(s=>s.id===host.playerId).score,firstHost);
+ assert.equal(holdStarted.match.performance.chain.combo,1);
+ assert.deepEqual(holdStarted.match.performance.activeHolds,[held]);
+ assert.ok(tail-head>150);
+ now=started.match.started+head+170;
+ const ticked=await score(host.token,3,[
+  {at:head+149,note:held,hold:'tick'},
+  {at:head+150,note:held,hold:'tick'},
+  {at:head+150,note:held,hold:'tick'}
+ ]);
+ assert.equal(ticked.match.scores.find(s=>s.id===host.playerId).score,firstHost);
+ assert.equal(ticked.match.performance.chain.combo,2);
+ now=started.match.started+tail+100;
+ shared=(await score(host.token,4,[{at:tail,note:held,delta:0}])).match;
+ assert.equal(shared.scores.reduce((total,s)=>total+s.score,0),asTeamScore(200,chart)+firstGuest);
+ assert.deepEqual(shared.performance.activeHolds,[]);
+ assert.equal((await score(host.token,5,[{at:tail,empty:true}],0,'other-match')).httpStatus,409);
+ const rejoin=await post('join',null,{nickname:'합주 참가자',resumeKey:guest.resumeKey});
+ assert.equal(rejoin.matchId,started.matchId);
+ assert.equal(rejoin.match.scoreOffset,-120);
+ assert.equal(rejoin.match.difficulty,'ex');
+ assert.equal(rejoin.match.scores.find(s=>s.id===guest.playerId).score,firstGuest);
+ const prior=rejoin.match.teams;
+ const openSlot=rejoin.match.seats.find(s=>s.team==='blue'&&s.bot);
+ const late=await post('join',null,{nickname:'교대 참가자',team:'blue'});
+ assert.equal(late.match.difficulty,'normal');
+ assert.deepEqual(late.match.teams,prior);
+ assert.equal(late.match.seats.find(s=>s.seat===openSlot.seat).score,openSlot.score);
+ assert.equal(late.match.seats.find(s=>s.seat===openSlot.seat).bot,false);
+ const left=await post('return',late.token,{matchId:started.matchId});
+ assert.equal(left.phase,'lobby');
+ const backToBot=(await state(host.token)).match;
+ assert.deepEqual(backToBot.teams,prior);
+ assert.ok(backToBot.seats.find(s=>s.seat===openSlot.seat).bot);
+ await post('leave',late.token);
+ for(let elapsed=30000;elapsed<=started.match.durationMs;elapsed+=30000){
+  now=started.match.started+elapsed;
+  assert.equal((await state(rejoin.token)).phase,'playing');
+ }
+ const lastHold=chart.findLastIndex(([, , end])=>end!==undefined);
+ const ending=chart.slice(lastHold+1).map(([at],index)=>({at,note:lastHold+1+index,delta:0})).slice(1);
+ now=started.match.started+ending.at(-1).at+20;
+ const last=await score(host.token,5,ending);
+ assert.equal(last.match.performance.chain.combo,ending.length);
+ assert.equal((await score(host.token,5,ending)).match.performance.chain.combo,ending.length);
+ now=started.match.started+started.match.durationMs+3000;
+ const result=(await state(host.token)).match;
+ assert.equal(result.status,'finished');
+ assert.equal(result.winner,result.teams.blue===result.teams.red?'draw':result.teams.blue>result.teams.red?'blue':'red');
+ now+=7000;
+ const returned=await state(host.token);
+ assert.equal(returned.phase,'lobby');
+ assert.equal(returned.game,'rhythm');
+ assert.equal(returned.rhythmSongId,'inbusaeng');
+ assert.equal(returned.players.find(p=>p.id===guest.playerId)?.ready,false);
+ assert.equal((await state(rejoin.token)).rhythmDifficulty,'ex');
+ await post('ready',rejoin.token,{ready:true});
+ const encore=await post('start',host.token,{rhythmChartVersion:2});
+ assert.equal(encore.httpStatus,200,encore.error);
+ const nextSong=globalThis.ArenaRhythmRecharts.find(song=>song.id==='inbusaeng');
+ assert.equal(encore.match.songId,nextSong.id);
+ assert.equal(encore.match.chartVersion,2);
+ assert.equal(encore.match.durationMs,nextSong.durationMs);
+ assert.equal(encore.match.performance.chain.combo,ending.length);
+ assert.equal((await state(rejoin.token)).match.performance.chain.combo,0);
+ const [firstHead,,firstTail]=nextSong.charts.hard[0];
+ now=encore.match.started+(firstTail??firstHead)+20;
+ const hit={matchId:encore.matchId,sequence:1,events:[{at:firstTail??firstHead,note:0,delta:0}],offsetMs:0};
+ assert.equal((await post('rhythm-score',host.token,{...hit,chartVersion:1})).httpStatus,409);
+ const newSongHit=await post('rhythm-score',host.token,{...hit,chartVersion:2});
+ assert.equal(newSongHit.match.scores.find(entry=>entry.id===host.playerId).score,asTeamScore(100,nextSong.charts.hard));
+ await post('end',host.token,{matchId:encore.matchId});
+ await post('ready',rejoin.token,{ready:true});
+ const mobileRound=await post('start',host.token,{rhythmChartVersion:6});
+ assert.equal(mobileRound.match.chartVersion,6);
+ const reader=await post('join',null,{nickname:'결과판 참가자',team:'red'});
+ assert.equal(reader.phase,'playing');
+ const mobileSong=globalThis.ArenaRhythmRechartsV6.find(track=>track.id===mobileRound.match.songId);
+ const mobileChart=mobileSong.charts[mobileRound.match.difficulty];
+ const note=mobileChart.findIndex(entry=>entry.length===2);
+ const hitAt=mobileChart[note][0]+50;
+ now=mobileRound.match.started+hitAt+20;
+ const stepped=await post('rhythm-score',host.token,{matchId:mobileRound.matchId,offsetMs:0,chartVersion:6,
+  sequence:1,events:[{at:hitAt,note,delta:50}]});
+ assert.equal(stepped.match.scores.find(p=>p.id===host.playerId).score,
+  Math.round(1000000/mobileChart.length*1.20));
+ assert.equal((await post('return',host.token,{matchId:mobileRound.matchId,fromResults:true})).httpStatus,409);
+ const readerChart=mobileSong.charts[reader.match.difficulty],readerNote=readerChart.findIndex(entry=>entry.length===2);
+ const readerAt=readerChart[readerNote][0];
+ now=Math.max(now,mobileRound.match.started+readerAt+20);
+ assert.equal((await post('rhythm-score',reader.token,{matchId:mobileRound.matchId,offsetMs:0,chartVersion:6,
+  sequence:1,events:[{at:readerAt,note:readerNote,delta:0}]})).httpStatus,200);
+ for(let elapsed=15000;elapsed<mobileRound.match.durationMs;elapsed+=15000){
+  now=mobileRound.match.started+elapsed;
+  assert.equal((await state(reader.token)).phase,'playing');
+ }
+ now=mobileRound.match.started+mobileRound.match.durationMs+3000;
+ const final=(await state(host.token)).match;
+ assert.equal(final.status,'finished');
+ assert.equal(final.results.length,12);
+ const ownResult=final.results.find(row=>row.id===host.playerId);
+ assert.deepEqual(ownResult.stats,{perfect:1,good:0,ok:0,miss:mobileChart.length-1});
+ const carriedCombo=mobileRound.match.performance.chain.combo;
+ assert.equal(carriedCombo,0);
+ assert.equal(final.performance.chain.combo,0);
+ assert.equal(ownResult.maxCombo,carriedCombo+1);
+ assert.equal(ownResult.accuracy,100/mobileChart.length);
+ assert.ok(final.results.every(row=>row.difficulty&&row.team&&Number.isFinite(row.score)));
+ const hostLobby=await post('return',host.token,{matchId:mobileRound.matchId,fromResults:true});
+ assert.equal(hostLobby.phase,'lobby');
+ assert.equal(hostLobby.matchInProgress,true);
+ const guestResults=await state(reader.token);
+ assert.equal(guestResults.phase,'playing');
+ assert.equal(guestResults.match.status,'finished');
+ assert.deepEqual(guestResults.match.teams,final.teams);
+ assert.deepEqual(guestResults.match.results,final.results);
+ await post('return',rejoin.token,{matchId:mobileRound.matchId,fromResults:true});
+ const guestLobby=await post('return',reader.token,{matchId:mobileRound.matchId,fromResults:true});
+ assert.equal(guestLobby.phase,'lobby');
+ assert.equal(guestLobby.matchInProgress,false);
+ assert.equal((await state(host.token)).matchId,null);
+ console.log('Rhythm room ready gate, shared start, difficulty, validated tap/hold scores, replay protection, rejoin and results passed.');
+}finally{
+ Date.now=originalNow;
+ db.close();
+}

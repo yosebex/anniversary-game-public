@@ -1,0 +1,25 @@
+AI 전용 어휘 — 출처 및 이용 조건
+
+저작자: 국립국어원
+원본: 한국어기초사전 https://krdict.korean.go.kr/
+원본 저작권 정책: https://krdict.korean.go.kr/kor/kboardPolicy/copyRightTermsInfo
+자료 미러: https://github.com/spellcheck-ko/korean-dict-nikl
+미러 커밋: 42c0d01889f34536e9cf94fe57f62bd2055b1bde
+원본 XML 표시 생성일: 2026/06/19
+
+적용 라이선스: 크리에이티브 커먼즈 저작자표시-동일조건변경허락 2.0 대한민국
+CC BY-SA 2.0 KR
+조건 및 전문: https://creativecommons.org/licenses/by-sa/2.0/kr/
+https://creativecommons.org/licenses/by-sa/2.0/kr/legalcode
+
+가공 내용:
+- 단어·명사·한글 완성형 2~100글자 표제어만 추출.
+- 같은 표제어는 통합하고, 초급→중급→고급→등급 없음 순서로 등급을 선택.
+- 표준국어대사전 기반 게임 인정 사전에도 있는 표제어만 유지.
+- 표제어와 한국어 학습 등급만 보존. 예문·미디어·번역은 포함하지 않음.
+- 쉬움은 초급, 보통은 초급＋중급, 어려움은 전체(등급 없음 포함).
+- 학습 등급은 초등학생의 학년이나 국어 능력 등급을 뜻하지 않음.
+
+가공 자료 ai-lexicon.js는 동일한 CC BY-SA 2.0 KR로 배포함.
+재사용·가공 배포 시 저작자와 출처를 표시하고, 변경 사항을 밝히며,
+동일한 라이선스를 적용할 것. 국립국어원의 공식 제작·보증을 의미하지 않음.

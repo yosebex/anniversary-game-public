@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111513"><title>신규 종목 실험실 — 인류의 배신자: 김요망</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tetris.css"><link rel="stylesheet" href="lab.css?v=alliance-1"><link rel="stylesheet" href="console.css"><script src="audio-settings.js?v=concert-mix-1"></script><script defer src="console-shell.js?v=concert-mix-1"></script><link rel="stylesheet" href="audio-settings.css?v=rhythm-anniversary-1"><link rel="stylesheet" href="rhythm-bindings.css?v=rhythm-note-click-1"><link rel="stylesheet" href="rhythm-extras.css?v=3"><link rel="stylesheet" href="round-ready.css?v=1"><link rel="stylesheet" href="rhythm-results.css?v=rhythm-compact-roster-1"><script src="rhythm-calibration.js?v=5"></script></head>
+<body data-console="rhythm"><script>const mode=new URLSearchParams(location.search).get("game");if(mode==="territory")location.replace("lobby.html");else if(["racing","code"].includes(mode))location.replace("event.html?game="+mode);</script><header><a class="brand" href="index.html"><span class="brand-mark">Y<span>4</span></span><span>인류의 배신자: 김요망<small>ANNIVERSARY ARCADE</small></span></a><div class="header-center"><i class="dot"></i> EVENT CONSOLE <span>/</span> SIDE GAMES</div><span class="lab-prototype">플레이 가능한 시험판</span></header>
+<main class="lab-main"><section class="intro"><div><p class="eyebrow">SIDE GAMES</p><h1>다음 보스전, <em>골라 주세요.</em><span class="edition">LAB</span></h1><p class="muted">한 번씩 플레이한 뒤 종목을 골라 주세요. 빈자리는 아군 봇이 채웁니다.</p></div><div class="mode-badge"><span class="dot"></span> 4개 종목 · 혼자 테스트<small>승패 · 즉시종료 · 경기 기록 지원</small></div></section>
+<nav class="games" aria-label="종목"><a class="lab-link" href="characters.html"><b>↗</b> 캐릭터 작업대</a><a class="lab-link" href="index.html"><b>01</b> 끝말잇기</a><a class="lab-link" href="tetris.html"><b>02</b> 블록 배틀</a><a class="lab-link" href="fps.html"><b>03</b> 권총전 <span>3D</span></a><a class="selected" href="lab.html" aria-current="page"><b>04–07</b> 다른 종목 <span>PROTOTYPE</span></a><div>TRY. PLAY. PICK. ↗</div></nav>
+<div class="lab-picker" aria-label="새 종목 고르기">
+ <a class="lab-game lab-link" href="fps.html"><span class="lab-game-top"><b>03</b><small>3D FPS / PISTOL</small><i>↗</i></span><strong>FPS</strong><span>시청자 10명이 둘씩 교대하는 3분 라운드를 연습합니다.</span><svg viewBox="0 0 80 60" aria-hidden="true"><circle cx="40" cy="30" r="20"/><path d="M40 0v16m0 28v16M10 30h16m28 0h16"/></svg></a>
+ <button data-game="rhythm" class="lab-game" aria-pressed="false"><span class="lab-game-top"><b>04</b><small>RHYTHM</small><i>↗</i></span><strong>리듬게임</strong><span>박자에 맞춰 함께 보스의 체력을 깎습니다.</span><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M14 5v50m17-50v50M48 5v50M65 5v50M5 49h70"/><path class="solid" d="M8 17h12v6H8zm17 14h12v6H25zM42 8h12v6H42zm17 26h12v6H59z"/></svg></button>
+ <button data-game="code" class="lab-game" aria-pressed="false"><span class="lab-game-top"><b>05</b><small>DEDUCTION</small><i>↗</i></span><strong>암호 추리 경주</strong><span>단서를 모아 AI보다 먼저 해독해 주세요.</span><svg viewBox="0 0 80 60" aria-hidden="true"><rect x="9" y="20" width="62" height="31" rx="5"/><path d="M25 20v-7a15 15 0 0 1 30 0v7M23 30v11m17-11v11m17-11v11"/></svg></button>
+<button data-game="racing" class="lab-game" aria-pressed="false"><span class="lab-game-top"><b>07</b><small>RACING</small><i>↗</i></span><strong>보스 추격전</strong><span>개나리보다 먼저 결승선을 통과해 주세요.</span><svg viewBox="0 0 80 60" aria-hidden="true"><path d="M18 12h40q14 0 14 14v9q0 14-14 14H18Q5 49 5 35v-9q0-14 13-14zM22 21h32q9 0 9 10v2q0 8-9 8H22q-8 0-8-8v-2q0-10 8-10z"/><path d="M32 9v16m0 14v13"/></svg></button>
+</div>
+<div class="lab-layout"><div class="lab-primary"><section class="panel lab-stage"><div class="panel-heading"><h2 id="labGameTitle">에임 쟁탈전</h2><span id="labModeLabel">03 / AIM STEAL</span></div>
+ <div class="lab-settings" aria-label="다음 경기 설정"><label id="labSongChoice">곡 <select id="labSongSelect"></select></label><label>참가 인원<select id="labCount"><option value="1">나 혼자 · 1명</option><option value="4" selected>평소 방송 · 4명</option><option value="10">피크 테스트 · 10명</option></select></label><label><span id="labDifficultyLabel">보스 난이도</span><select id="labDifficulty"><option value="easy">쉬움</option><option value="normal" selected>보통</option><option value="hard">어려움</option><option value="ex">EX</option></select></label><label class="check"><input type="checkbox" id="labAuto"> 내 자리도 자동 진행</label><small>선택한 설정은 다음 경기에 적용됩니다.</small></div>
+ <section id="labRhythmFrame" class="rhythm-frame" aria-label="리듬게임 경기판" hidden>
+  <div class="rhythm-playfield">
+   <div class="rhythm-score-line"><strong id="labPlayerScore" aria-label="내 점수">0</strong></div>
+  </div>
+  <div class="rhythm-overview">
+   <div id="labDuelGauge" class="rhythm-gauge" aria-label="팀 우세 미터" hidden>
+    <div class="rhythm-gauge-dial" aria-hidden="true"><div class="rhythm-gauge-face">
+     <span class="rhythm-gauge-arc"></span>
+     <span id="labDuelNeedle" class="rhythm-gauge-needle"></span>
+    </div></div>
+    <output id="labDuelLead" class="rhythm-gauge-lead" aria-live="off" aria-label="우리 팀 점수 차">0</output>
+   </div>
+   <div class="rhythm-time-track"><div class="rhythm-time-caption"></div></div>
+  </div>
+  <section id="labPracticeTotals" class="rhythm-practice-totals" aria-label="연습 점수">
+   <h2 id="labSongName"></h2><span id="labChartName">보통</span>
+   <p>최대 콤보 <b id="labBestCombo">0</b></p>
+  </section>
+  <aside id="labDuelRoster" class="rhythm-raid-panel" aria-label="양 팀 연주 현황" hidden>
+   <section class="rhythm-team" data-team="blue"><h2><span class="rhythm-team-relation"></span><small>요망</small><span class="rhythm-team-average" hidden></span></h2><ol id="labBluePlayers"></ol></section>
+   <section class="rhythm-team" data-team="red"><h2><span class="rhythm-team-relation"></span><small>나리</small><span class="rhythm-team-average" hidden></span></h2><ol id="labRedPlayers"></ol></section>
+  </aside>
+  <section id="labRhythmResults" class="rhythm-results" aria-labelledby="labResultsTitle" tabindex="0" hidden>
+   <div class="rhythm-results-inner">
+    <header class="rhythm-results-hero">
+     <div><p id="labResultsSong"></p><h2 id="labResultsTitle" tabindex="-1">연주 결과</h2></div>
+     <div id="labResultsMargin" class="rhythm-results-margin" hidden>
+      <span id="labResultsMarginLabel">점수 차</span><strong id="labResultsGap"></strong>
+     </div>
+    </header>
+    <div class="rhythm-results-round" id="labResultsRound" hidden>
+     <p id="labResultsNextSong"></p>
+     <div id="labResultsRoundControls"></div>
+    </div>
+    <div class="rhythm-results-body">
+     <div class="rhythm-results-team-panel">
+      <section class="rhythm-results-totals" aria-labelledby="labResultsTotalsTitle">
+       <div class="rhythm-results-totals-heading">
+        <h3 id="labResultsTotalsTitle">팀 점수</h3>
+        <p id="labResultsReturnHint" hidden>화면을 누르거나 키를 입력하면 대기실로 돌아갑니다.</p>
+       </div>
+       <div id="labResultsTeams" class="rhythm-results-teams"></div>
+      </section>
+      <section class="rhythm-results-players" aria-labelledby="labResultsPlayersTitle">
+       <div class="rhythm-results-players-heading"><h3 id="labResultsPlayersTitle">참가자별 기록</h3><ul id="labResultsLegend" class="rhythm-results-legend" aria-label="판정 색상"></ul></div>
+       <div id="labResultsTable" class="rhythm-results-groups"></div>
+      </section>
+     </div>
+     <section class="rhythm-results-personal" aria-labelledby="labResultsPersonalTitle">
+      <h3 id="labResultsPersonalTitle">내 연주</h3>
+      <p id="labResultsNoPersonal" hidden>표시할 개인 기록이 없습니다.</p>
+      <div id="labResultsPersonal" hidden>
+       <div class="rhythm-results-personal-summary">
+        <div class="rhythm-results-personal-numbers">
+         <div><p id="labResultsDifficulty"></p><strong id="labResultsOwnScore"></strong></div>
+         <div><span>최대 콤보</span><strong id="labResultsMaxCombo"></strong></div>
+        </div>
+        <div class="rhythm-results-accuracy">
+         <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <circle cx="50" cy="50" r="43"></circle>
+          <circle id="labResultsAccuracyFill" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 50 50)"></circle>
+         </svg>
+         <span>정확도</span><strong id="labResultsAccuracy"></strong>
+        </div>
+       </div>
+       <div class="rhythm-results-personal-detail">
+        <div class="rhythm-results-detail-heading"><h4>판정 상세</h4><p id="labResultsNoteCount"></p></div>
+        <dl id="labResultsPersonalJudgments" class="rhythm-results-judgments"></dl>
+       </div>
+       <div id="labResultsBest" class="rhythm-results-personal-detail" hidden>
+        <h4>가장 잘 친 구간</h4><strong id="labResultsBestRange"></strong>
+        <p class="rhythm-results-note">곡을 네 구간으로 나누어 각 구간의 판정 정확도를 비교합니다.</p>
+       </div>
+       <p class="rhythm-results-note">정확도는 난이도 보너스를 제외한 판정 점수로 계산합니다.</p>
+      </div>
+     </section>
+    </div>
+   </div>
+  </section>
+ </section>
+ <div class="lab-scoreboard"><div><span id="labTeamLabel">인간 팀 표적 점수</span><strong id="labTeamValue">0</strong></div><div class="lab-state"><span id="labState">READY</span><p id="labStatus" role="status">시작 버튼을 누르면 표적이 나타납니다.</p></div><div class="lab-boss-metric"><span id="labBossLabel">개나리 점수</span><strong id="labBossValue">0</strong></div></div>
+ <div class="lab-progress-head"><span id="labProgressLabel">45초 동안 더 많은 점수 얻기</span><b id="labTime">00:45</b></div><div class="lab-progress"><div id="labProgressBar"></div></div>
+ <div id="labRhythmTuning" class="lab-rhythm-tuning" aria-label="리듬 플레이 설정" hidden>
+  <label>노트 배속 <input id="labSpeed" type="number" min="0.5" max="12.4" step="0.1" value="1.4" inputmode="decimal"> ×</label>
+  <label>싱크 <input id="labOffset" type="number" min="-700" max="700" step="1" value="0" aria-label="노트 싱크 밀리초" title="음수는 노트를 앞당기고 양수는 늦춥니다."> ms</label>
+  <button type="button" id="labAutoSync">싱크 자동 보정</button>
+  <fieldset id="labRhythmHitSound" class="rhythm-hit-sound"><legend>노트 타격음</legend></fieldset>
+  <fieldset id="labRhythmBindings" class="rhythm-bindings"><legend>레인별 연주 키</legend></fieldset>
+  <label hidden>스킨 <select id="labRhythmSkin"></select></label>
+ </div>
+ <div id="labCanvasWrap" class="lab-canvas-wrap"><canvas id="labCanvas" width="960" height="540" tabindex="0" role="application" aria-label="에임 쟁탈전 게임 화면"></canvas>
+ <div class="rhythm-combo" hidden><span>COMBO</span><strong id="labPlayerCombo">0</strong><b id="labFever" hidden></b></div>
+ <div class="rhythm-verdict" id="labVerdict" hidden></div>
+ <div class="rhythm-banner" id="labRhythmBanner" hidden></div>
+ </div>
+ <div id="labCode" class="lab-code" hidden><div class="lab-code-heading"><span id="labCodeTurn">요망의 차례</span><span id="labCodeAI">AI는 생각하는 중</span></div><div class="lab-secret"><span>?</span><span>?</span><span>?</span><span>?</span></div><form id="labCodeForm"><label class="sr-only" for="labGuess">네 자리 암호 추측</label><input id="labGuess" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="서로 다른 숫자 4개" disabled><button id="labGuessSubmit" class="primary" disabled>추측 제출 ↗</button></form><p id="labCodeFeedback" class="muted">0으로 시작할 수 있습니다. S는 숫자와 자리, B는 숫자만 일치한다는 뜻입니다.</p><div class="lab-code-tables"><section><h3>우리의 공동 단서</h3><div id="labTeamGuesses" role="log" aria-label="사람 팀 추측 기록"></div></section><section><h3>AI의 별도 암호</h3><div id="labAIGuesses" role="log" aria-label="AI 추측 기록"></div></section></div></div>
+ <div id="labAreaKeys" class="lab-area-keys" hidden><button data-dir="-1,0" aria-label="영역 왼쪽">←</button><button data-dir="0,-1" aria-label="영역 위쪽">↑</button><button data-dir="0,1" aria-label="영역 아래쪽">↓</button><button data-dir="1,0" aria-label="영역 오른쪽">→</button><span>방향키 / WASD · 내 영역으로 돌아오면 확보</span></div>
+<div id="labRaceControls" class="lab-race-controls" hidden><div class="lab-race-live"><strong id="labRacePosition">출발 대기</strong><span id="labRacePulseStatus">펄스를 준비하는 중</span></div><div class="lab-race-buttons"><button data-race="left" aria-label="레이싱 왼쪽 조향">← 조향</button><button data-race="right" aria-label="레이싱 오른쪽 조향">조향 →</button><button data-race="throttle" class="race-throttle" aria-label="레이싱 가속">↑ 가속</button><button data-race="brake" aria-label="레이싱 브레이크">↓ 브레이크</button><button id="labRacePulse" class="race-pulse" disabled>Space · 펄스</button><button id="labRaceReset" disabled>R · 코스 복귀</button></div><p class="lab-race-note">속도는 게임 내 수치입니다. 조향 키를 누르면 차량이 바라보는 방향을 기준으로 좌우로 회전합니다.</p><div id="labRaceStandings" class="lab-race-standings" aria-label="레이싱 실시간 순위"></div></div>
+ <p id="labControlsHelp" class="lab-controls-help">마우스로 표적 클릭 · 가운데를 맞히면 추가 점수 · 주황 조준은 AI의 다음 표적</p>
+ <div class="lab-actions"><button id="labStart" class="primary">에임 쟁탈전 시작 ↗</button><button id="labAbort" class="outline danger" disabled>즉시종료</button><button id="labExport" class="outline" disabled>↓ 이 종목 기록 저장</button></div>
+</section>
+<section class="panel lab-contributions"><div class="panel-heading"><h2>이번 판의 공헌</h2><span>종목별 원기록 · 이벤트 점수 환산 전</span></div><div class="t-table-wrap"><table><thead><tr><th>순위</th><th>도전자</th><th id="labContributionLabel">표적 점수</th><th>세부 기록</th></tr></thead><tbody id="labRoster"></tbody></table></div></section>
+</div><aside class="lab-sidebar"><section class="panel"><div class="panel-heading"><h2>보스 채널</h2><span class="local-label">개나리</span></div><div class="boss-card"><div class="boss-top"><span id="labBossNumber">BOSS / 03</span><span id="labMood">도전 대기</span></div><img class="boss-portrait" src="nari-2026.png" width="500" height="440" alt="턱을 들고 내려다보는 금발 트윈테일 보스"><h3 id="labBossTagline">조준은 했어?</h3><p id="labQuote">내 조준이 끝나기 전에 맞힐 수 있겠어? ♡</p></div><div id="labChat" class="chat-log" role="log" aria-label="실험실 채팅"></div><div class="boss-controls"><small role="status">보스 연결 확인 중…</small><label><input type="checkbox" checked> 개나리 음성</label><button type="button" hidden>다시 듣기</button></div><form id="labChatForm" class="chat-entry"><label class="sr-only" for="labChatInput">개나리에게 한마디</label><input id="labChatInput" maxlength="160" placeholder="개나리에게 한마디…" autocomplete="off"><button aria-label="메시지 보내기">↑</button></form></section>
+<section class="panel lab-rule-panel"><div class="panel-heading"><h2>이 판의 규칙</h2><span id="labLength">45초</span></div><ul id="labRules"></ul></section><section class="lab-roadmap"><p class="eyebrow">NEXT STEPS</p><ol><li class="current"><b>01</b><div>먼저, 재미를 확인해 주세요.<small>지금: 다섯 종목을 직접 플레이</small></div></li><li><b>02</b><div>규칙과 점수를 조정합니다.<small>공헌도 · 공통 점수 · 승리 경품</small></div></li><li><b>03</b><div>다 함께 접속할 수 있습니다.<small>실제 참가 · 재접속 · 방송 진행</small></div></li></ol></section></aside></div>
+<footer><span>YOMANG 4TH ANNIVERSARY <b>✳</b> FIND THE NEXT FAVORITE.</span><span>로컬 모의 경기 · 실제 다중 접속 / 경품 추첨 미연결</span></footer></main><script src="lab-core.js?v=rhythm-mobile-chart-1"></script><script src="demo-rhythm.js"></script><script src="racing-core.js"></script><script src="racing-view.js"></script><script src="boss-chat.js?v=polite-copy-1"></script><script src="rhythm-skins.js?v=1"></script><script src="rhythm-duel-view.js?v=ai-team-1"></script><script src="rhythm-controls.js?v=rhythm-note-click-1"></script><script src="rhythm-results.js?v=rhythm-compact-roster-1"></script><script src="lab.js?v=concert-mix-1"></script></body></html>

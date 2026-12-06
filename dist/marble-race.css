@@ -1,0 +1,38 @@
+.marble-dialog {
+  color-scheme:dark; color:#f9f8ff; background:#16182d; border:1px solid #72768e;
+  border-radius:14px; padding:0; width:min(1100px,96vw); max-width:96vw;
+  max-height:94dvh; box-shadow:0 28px 100px #050716bb; overflow:auto;
+  font-family:inherit;
+}
+.marble-dialog::backdrop { background:#050711cf; }
+.marble-dialog :is(h2,h3,p,ol) { margin:0; }
+.marble-dialog .marble-header, .marble-dialog .marble-footer {
+  display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 20px;
+}
+.marble-dialog .marble-header { border-bottom:1px solid #454762; background:#20243c; }
+.marble-header h2 { font-size:clamp(20px,2.6vw,31px); line-height:1.1; }
+.marble-header p { font-size:14px; color:#bfc8e8; margin-top:4px; }
+.marble-dialog button { font:inherit; color:#f4f5ff; background:#303852; border:1px solid #697490;
+  border-radius:7px; padding:8px 15px; cursor:pointer; }
+.marble-dialog button:focus-visible { outline:3px solid #ffcb76; outline-offset:3px; }
+.marble-dialog .marble-stage { position:relative; background:#242641; }
+.marble-dialog canvas { display:block; width:100%; height:clamp(260px,53vh,590px); }
+.marble-dialog .marble-timer { position:absolute; inset:12px 14px auto auto; padding:5px 9px; border-radius:5px;
+  background:#171a2cd9; font:700 16px/1.2 ui-monospace,monospace; font-variant-numeric:tabular-nums; }
+.marble-dialog .marble-signal { position:absolute; left:50%; top:40%; transform:translate(-50%,-50%);
+  font-size:clamp(40px,8vw,80px); font-weight:900; line-height:1.1; text-shadow:0 3px 15px #17213b; pointer-events:none; }
+.marble-dialog .marble-footer { align-items:flex-start; background:#20243c; }
+.marble-dialog .marble-standings { flex:1; min-width:0; }
+.marble-standings h3 { font-size:16px; margin-bottom:8px; }
+.marble-standings ol { display:flex; flex-wrap:wrap; gap:7px 18px; padding:0; list-style:none; }
+.marble-standings li { display:flex; align-items:center; gap:6px; max-width:100%; font-size:15px; }
+.marble-standings li b { color:#ffda8b; font-variant-numeric:tabular-nums; }
+.marble-standings li i { display:inline-block; background:var(--ball); border:1px solid #ffffffa0;
+  width:11px; height:11px; border-radius:100%; flex:none; }
+.marble-standings li span { overflow-wrap:anywhere; }
+.marble-dialog button[hidden],.marble-dialog [hidden]{display:none;}
+@media(max-width:560px) {
+  .marble-dialog .marble-header,.marble-dialog .marble-footer { padding:10px 12px; }
+  .marble-dialog canvas { height:clamp(240px,47dvh,480px); }
+  .marble-standings ol { gap:5px 11px; }
+}

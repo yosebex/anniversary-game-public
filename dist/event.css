@@ -1,0 +1,36 @@
+#eventSurface{height:100%;min-height:0;display:flex;flex-direction:column;gap:8px}
+.event-score{display:flex;align-items:center;justify-content:space-between;background:#172f43;border-radius:9px;padding:7px clamp(12px,2vw,30px);flex:none}
+.event-score>div{display:grid;gap:1px}.event-score>div:last-child{text-align:right}
+.event-score span{font-size:clamp(11px,.95vw,18px);color:#a9bfd2}.event-score strong{font-size:clamp(17px,2.4vw,38px);line-height:1.1;color:#92d9ff}.event-score>div:last-child strong{color:#ffba9c}
+.round-readout{text-align:center}.round-readout b{font-size:clamp(14px,1.3vw,24px);color:#eaf7ff}.round-readout span{font-variant-numeric:tabular-nums}
+[data-console=territory] .round-readout{grid-template-columns:auto auto;align-items:baseline;justify-content:center;column-gap:.55em}
+[data-console=territory] #eventPhase{grid-column:1/-1}
+[data-console=territory] #eventClock{font-weight:700}
+[data-console=territory] #eventClock:has(+[hidden]){grid-column:1/-1}
+#territoryGap{padding-left:.55em;border-left:1px solid #597084;font-weight:700;color:#dae6f2}
+#territoryGap[data-leader=own]{color:#92d9ff}#territoryGap[data-leader=rival]{color:#ffba9c}
+.round-readout.last-seconds #eventClock,.round-readout.last-seconds #territoryGap{font-size:clamp(16px,1.65vw,28px);line-height:1.12}
+.round-readout.last-seconds #eventClock{color:#ffdf88}
+.event-stage{min-height:0;position:relative;flex:1;overflow:hidden;border:1px solid #2f4b63;border-radius:10px;background:#0c1b2b;outline-offset:-3px}
+.event-stage canvas{display:block;width:100%;height:100%;touch-action:none}#areaCanvas{object-fit:contain}
+.event-stage [hidden],#quiz [hidden],#eventSurface [hidden]{display:none!important}
+#gameBanner{position:absolute;top:14px;left:50%;transform:translateX(-50%);border-radius:8px;background:#0d1d31ec;padding:7px 16px;color:#ffe1af;font-size:clamp(16px,2vw,30px);white-space:nowrap;pointer-events:none}
+#eventControls{display:flex;align-items:stretch;gap:6px;flex:none}#eventControls:empty{display:none}#eventControls button{flex:1;touch-action:none;user-select:none}
+#eventHint{margin:0;font-size:clamp(12px,1vw,18px);color:#afc9db;line-height:1.4}#eventHint:empty{display:none}
+#quiz{height:100%;display:flex;flex-direction:column;padding:clamp(9px,1.6vw,30px);gap:9px}.quiz-head{display:flex;justify-content:space-between;color:#96d7ff}#quiz h2{font-size:clamp(18px,1.9vw,34px);margin:0}#quizLog{margin:0;min-height:28px;flex:1;overflow:auto;list-style:none;padding:0}
+#quizLog li{padding:5px 0;border-bottom:1px solid #243e54;font-size:clamp(15px,1.25vw,23px);display:flex;justify-content:space-between;gap:12px}#quizLog li b{white-space:nowrap;color:#a9d9ff}
+#quiz form{display:flex;align-items:center;gap:6px}#quiz form label:not(.sr-only){font-size:14px}#quiz input{min-width:0;flex:1;padding:7px;font-size:16px}#quizNotice{margin:0;color:#ffceab;line-height:1.35;font-size:14px;overflow-wrap:anywhere}#quizNotice:empty{display:none}
+#eventRules p{line-height:1.6}#eventResults{padding-left:24px;line-height:1.7}
+#quizMove{padding:8px 12px;background:#192f45;border-left:3px solid #ffba9c;color:#fff2e5;font-size:clamp(17px,1.6vw,28px);overflow-wrap:anywhere}
+#quizReply{display:flex;gap:6px}
+#quizReply button,#quizNext,#quizRetry{min-height:40px}
+#quizReply button{flex:1}
+#quizLogin{align-self:flex-start;color:#92d9ff}
+#quizLog span,#quizTask{overflow-wrap:anywhere}
+#quizResult{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:6px}
+#quizResult>div{display:grid;gap:3px;min-width:0;padding:8px 12px;background:#142b40;border-left:3px solid #92d9ff}
+#quizResult>div[data-setter=nari]{border-color:#ffba9c}
+#quizResult span,#quizResult small{color:#bfcede;font-size:clamp(12px,1vw,16px)}
+#quizResult strong{color:#fff2e5;font-size:clamp(20px,2.6vw,40px);line-height:1.12;overflow-wrap:anywhere}
+@media(max-width:620px){#eventSurface{gap:4px}#quiz{gap:5px}#quiz form label:not(.sr-only){display:none}#eventControls{gap:3px}#eventControls button{font-size:13px;padding:7px 4px}#eventHint{font-size:12px}.event-score{padding-block:4px}}
+

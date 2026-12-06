@@ -1,0 +1,25 @@
+.rhythm-bindings {
+ display:grid; min-inline-size:0; margin:0; padding:0; gap:6px; border:0;
+}
+.rhythm-bindings legend {padding:0 0 5px; font-weight:bold;}
+.rhythm-binding-row {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px;}
+.rhythm-binding-row button {display:grid; align-content:center; justify-items:center; gap:3px; line-height:1.15;}
+.rhythm-binding-row span {font-size:.78em; font-weight:normal; white-space:nowrap;}
+.rhythm-binding-row b {font:700 .95em/1.1 monospace; overflow-wrap:anywhere;}
+.rhythm-binding-row button[aria-pressed="true"] {outline:2px solid currentColor; outline-offset:-3px;}
+.rhythm-bindings small {line-height:1.4;}
+#rhythmSetupForm .rhythm-binding-row button {padding:5px 2px;}
+.rhythm-hit-sound {min-inline-size:0; margin:0; padding:0; border:0;}
+.rhythm-hit-sound legend {padding:0 0 5px; font-weight:bold;}
+.hit-sound-row {display:flex; flex-wrap:wrap; align-items:center; gap:5px 1.5em;}
+:is(#rhythmSetupForm,.lab-rhythm-tuning) .hit-sound-row label {display:flex; align-items:center; justify-content:flex-start; gap:.5em; min-height:32px;}
+.hit-sound-row label:last-child {flex:1;}
+:is(#rhythmSetupForm,.lab-rhythm-tuning) .hit-sound-row input[type="range"] {flex:1; min-width:52px; max-width:none; padding:0;}
+#rhythmSetupForm .hit-sound-row input[type="checkbox"] {min-height:0; margin:0;}
+.hit-sound-row span {min-width:4ch; text-align:end; font-variant-numeric:tabular-nums;}
+#labCanvas.rhythm {touch-action:none; -webkit-touch-callout:none; -webkit-user-select:none; user-select:none;}
+#labCanvasWrap.rhythm-board {position:relative;}
+.rhythm-speed-readout {
+ position:absolute; top:8%; right:6%; z-index:2; margin:0; color:white; pointer-events:none;
+ font:700 1rem/1.2 "Intel One Mono",monospace; text-shadow:0 1px 4px #132233;
+}
